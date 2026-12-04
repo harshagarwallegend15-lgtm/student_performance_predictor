@@ -746,6 +746,10 @@
   </div>
 
   <script>
+    const API_BASE = (window.location.protocol === "file:" || window.location.port === "5500")
+      ? "http://127.0.0.1:8000"
+      : "";
+
     function showPage(pageName, pushHash = true) {
       document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
       const target = document.getElementById("page-" + pageName) || document.getElementById("page-home");
@@ -993,7 +997,7 @@
       guideCard.style.display = "none";
 
       try {
-        const res = await fetch("http://127.0.0.1:8000/predict", {
+        const res = await fetch(`${API_BASE}/predict`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(state),
@@ -1029,7 +1033,7 @@
       skelBox.style.display = "block";
 
       try {
-        const res = await fetch("http://127.0.0.1:8000/generate-guide", {
+        const res = await fetch(`${API_BASE}/generate-guide`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(lastPrediction),
