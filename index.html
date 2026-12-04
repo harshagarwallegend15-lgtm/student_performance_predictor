@@ -9,8 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f7ff;
-      --surface: rgba(255, 255, 255, 0.84);
+      --bg: #f4f8ff;
+      --surface: rgba(255, 255, 255, 0.88);
       --surface-solid: #ffffff;
       --tile: #f8fafc;
       --ink: #0f172a;
@@ -22,57 +22,72 @@
       --blue: #2563eb;
       --blue-dark: #1d4ed8;
       --blue-soft: #eff6ff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
       --indigo-soft: #eef2ff;
+      --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 18px 42px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 0 20px 64px;
+      padding: 0 20px 56px;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
-      background: var(--bg);
+      background-color: var(--bg);
       line-height: 1.55;
       overflow-x: hidden;
       position: relative;
       min-height: 100vh;
     }
 
-    /* Animated Light Aurora Background */
-    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-    .orb {
-      position: absolute; border-radius: 50%; filter: blur(75px); opacity: 0.45;
-      animation: floatOrb 18s ease-in-out infinite alternate;
+    /* Student-Themed Light Pictorial Background (Books, Grad Caps, Laptops, Charts) */
+    .student-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(153, 246, 228, 0.45), transparent 38%),
+        radial-gradient(circle at 92% 14%, rgba(191, 219, 254, 0.55), transparent 42%),
+        radial-gradient(circle at 82% 86%, rgba(253, 230, 138, 0.28), transparent 40%),
+        radial-gradient(circle at 18% 82%, rgba(224, 231, 255, 0.55), transparent 42%),
+        linear-gradient(180deg, #f6faff 0%, #eef5ff 100%);
     }
-    .orb-1 { width: 520px; height: 520px; background: #99f6e4; top: -140px; left: -100px; }
-    .orb-2 { width: 560px; height: 560px; background: #bfdbfe; top: -80px; right: -120px; animation-delay: -6s; }
-    .orb-3 { width: 480px; height: 480px; background: #e0e7ff; bottom: -160px; left: 32%; animation-delay: -11s; }
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(28px, 18px) scale(1.06); }
-      100% { transform: translate(-20px, 28px) scale(0.96); }
+
+    .student-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.72;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%232563eb' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.14'%3E%3Cpath d='M24 38l22-9 22 9-22 9-22-9z'/%3E%3Cpath d='M33 42v11c0 4 6 7 13 7s13-3 13-7V42'/%3E%3Cpath d='M68 38v14'/%3E%3Crect x='140' y='24' width='36' height='26' rx='4'/%3E%3Cpath d='M134 55h48'/%3E%3Cpath d='M148 39l6-6 5 4 9-8'/%3E%3Cpath d='M32 135c8-4 18-4 24 0v26c-6-3-16-3-24 0v-26z'/%3E%3Cpath d='M56 135c6-4 16-4 24 0v26c-8-3-18-3-24 0v-26z'/%3E%3Cpath d='M144 132l18-18 8 8-18 18-11 3 3-11z'/%3E%3Ccircle cx='178' cy='168' r='13'/%3E%3Cpath d='M178 161v7l5 3'/%3E%3C/g%3E%3Cg fill='none' stroke='%230d9488' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.15'%3E%3Cpath d='M98 86a12 12 0 1 1 16 11v5h-12v-5a12 12 0 0 1-4-11z'/%3E%3Cpath d='M104 107h8'/%3E%3Crect x='28' y='182' width='28' height='20' rx='3'/%3E%3Cpath d='M36 189h12M36 195h8'/%3E%3Cpath d='M110 185l8-10 7 6 10-12'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 220px 220px;
     }
 
     .shell { max-width: 1200px; margin: 0 auto; }
 
-    /* Sticky Top Navigation */
-    .nav-wrap { position: sticky; top: 14px; z-index: 50; margin: 16px auto 0; max-width: 1200px; }
+    /* Sticky Glass Navigation */
+    .nav-wrap { position: sticky; top: 14px; z-index: 50; margin: 14px auto 0; max-width: 1200px; }
     .navbar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
       padding: 12px 22px; border-radius: 18px;
-      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-sm);
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); cursor: pointer; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); cursor: pointer; }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 11px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, var(--teal), var(--blue));
       display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 16px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
     }
-    .brand-name { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
+    .brand-tag { font-size: 11px; font-weight: 700; color: var(--teal-dark); display: block; margin-top: -2px; }
     .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .nav-link {
       padding: 8px 14px; border-radius: 10px; border: none; background: transparent;
@@ -82,27 +97,35 @@
     .nav-link:hover { color: var(--ink); background: var(--tile); }
     .nav-link.active { color: var(--blue-dark); background: var(--blue-soft); font-weight: 700; }
     .nav-cta {
-      padding: 9px 16px; border-radius: 10px; border: none; cursor: pointer;
+      padding: 10px 18px; border-radius: 11px; border: none; cursor: pointer;
       font-family: inherit; font-size: 13.5px; font-weight: 700; color: #fff;
       background: linear-gradient(135deg, var(--teal), var(--blue));
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.24); transition: transform 0.15s;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24); transition: transform 0.15s;
     }
     .nav-cta:hover { transform: translateY(-1px); }
 
-    /* Page View Switching */
-    .page-view { display: none; padding-top: 34px; }
-    .page-view.active { display: block; animation: pageFade 0.35s ease-out; }
+    /* Page Switching */
+    .page-view { display: none; padding-top: 28px; }
+    .page-view.active { display: block; animation: pageFade 0.3s ease-out; }
     @keyframes pageFade {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* PAGE 1: HOME HERO */
-    .hero-section { padding: 48px 0 40px; text-align: center; }
+    /* PAGE 1: SPLIT HERO + STUDENT ILLUSTRATION */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      padding: 26px 0 32px;
+    }
+    @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } }
+
     .hero-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px; border-radius: 999px;
       background: #fff; border: 1px solid var(--border); font-size: 12.5px; font-weight: 700; color: var(--teal-dark);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); margin-bottom: 18px;
     }
     .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulseDot 2s infinite; }
     @keyframes pulseDot {
@@ -110,8 +133,8 @@
       50% { box-shadow: 0 0 0 7px rgba(13, 148, 136, 0); }
     }
     .hero-title {
-      margin: 0 auto 18px; max-width: 820px;
-      font-size: clamp(34px, 5vw, 54px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em;
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.4vw, 50px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em;
     }
     .hero-title span {
       background: linear-gradient(135deg, var(--teal-dark), var(--blue));
@@ -119,362 +142,512 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero-sub { margin: 0 auto 30px; max-width: 650px; font-size: 17px; color: var(--muted); }
-    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+    .hero-sub { margin: 0 0 26px; font-size: 16px; color: var(--muted); max-width: 560px; }
+    @media (max-width: 920px) { .hero-sub { margin-left: auto; margin-right: auto; } }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    @media (max-width: 920px) { .hero-actions { justify-content: center; } }
+
     .btn-hero-primary {
-      padding: 14px 26px; border-radius: 13px; border: none; cursor: pointer;
+      padding: 14px 24px; border-radius: 13px; border: none; cursor: pointer;
       font-family: inherit; font-size: 15px; font-weight: 700; color: #fff;
-      background: linear-gradient(135deg, #0d9488, #2563eb);
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.26); transition: transform 0.15s;
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25); transition: transform 0.15s;
     }
     .btn-hero-primary:hover { transform: translateY(-2px); }
     .btn-hero-ghost {
-      padding: 14px 24px; border-radius: 13px; cursor: pointer;
+      padding: 14px 22px; border-radius: 13px; cursor: pointer;
       font-family: inherit; font-size: 15px; font-weight: 700; color: var(--ink);
       background: #fff; border: 1px solid var(--border); transition: all 0.15s;
     }
     .btn-hero-ghost:hover { border-color: var(--blue); color: var(--blue-dark); }
 
-    .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: 0 auto; }
-    @media (max-width: 680px) { .kpi-row { grid-template-columns: 1fr; } }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 600px) { .kpi-row { grid-template-columns: 1fr; } }
     .kpi-card {
-      padding: 20px; border-radius: 18px; background: var(--surface); backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04); transition: transform 0.2s;
+      padding: 16px; border-radius: 16px; background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.96); box-shadow: var(--shadow-sm);
     }
-    .kpi-card:hover { transform: translateY(-3px); }
-    .kpi-val { font-size: 28px; font-weight: 800; color: var(--teal-dark); margin: 0 0 4px; }
-    .kpi-lbl { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0; }
+    .kpi-val { font-size: 23px; font-weight: 800; color: var(--teal-dark); margin: 0 0 2px; }
+    .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin: 0; }
 
-    /* PAGE 2: DRAMATIC VISUAL WORKFLOW */
-    .section-header { text-align: center; margin-bottom: 28px; }
+    /* Hero Student Illustration Card */
+    .hero-visual-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .hero-svg { display: block; width: 100%; height: auto; border-radius: 18px; }
+
+    /* Feature Bento Below Hero */
+    .bento-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+    @media (max-width: 820px) { .bento-3 { grid-template-columns: 1fr; } }
+    .bento-card {
+      padding: 20px; border-radius: 20px; background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.96); box-shadow: var(--shadow-sm);
+    }
+    .bento-icon {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      font-weight: 800; font-size: 14px; margin-bottom: 12px;
+    }
+    .bento-card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+    .bento-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Frosted-Glass Footer */
+    .glass-footer {
+      margin-top: 32px; padding: 26px 28px; border-radius: 22px;
+      background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+      display: grid; grid-template-columns: 1.3fr 1.1fr 0.9fr; gap: 24px; align-items: start;
+    }
+    @media (max-width: 820px) { .glass-footer { grid-template-columns: 1fr; } }
+    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .footer-desc { margin: 0; font-size: 13px; color: var(--muted); max-width: 34ch; }
+    .footer-head { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); margin: 0 0 12px; }
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .stack-pill { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #ffffff; border: 1px solid var(--border); color: var(--muted); }
+    .footer-links { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+    .footer-link { border: none; background: transparent; padding: 3px 0; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: color 0.15s; }
+    .footer-link:hover { color: var(--blue-dark); }
+    .footer-bottom {
+      grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);
+    }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: var(--teal-soft); color: var(--teal-dark); border: 1px solid #99f6e4; font-weight: 700; font-size: 11.5px;
+    }
+
+    /* PAGE 2: VISUAL WORKFLOW */
+    .section-header { text-align: center; margin-bottom: 24px; }
     .section-kicker {
       display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--blue-dark); margin-bottom: 8px;
+      letter-spacing: 0.08em; color: var(--blue-dark); margin-bottom: 6px;
     }
-    .section-header h2 { margin: 0 0 10px; font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; letter-spacing: -0.025em; }
-    .section-header p { margin: 0 auto; max-width: 640px; color: var(--muted); font-size: 15px; }
+    .section-header h2 { margin: 0 0 8px; font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; letter-spacing: -0.025em; }
+    .section-header p { margin: 0 auto; max-width: 640px; color: var(--muted); font-size: 14.5px; }
 
     .diagram-canvas {
-      padding: 28px 24px; border-radius: 24px; background: var(--surface); backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
-      margin-bottom: 22px;
+      padding: 24px 20px; border-radius: 22px; background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.96); box-shadow: var(--shadow-md); margin-bottom: 20px;
     }
-
     .flow-svg-wrap { width: 100%; overflow-x: auto; }
     .flow-line-bg { fill: none; stroke: #cbd5e1; stroke-width: 3; }
     .flow-line-anim {
       fill: none; stroke: url(#flowGrad); stroke-width: 3.5;
-      stroke-dasharray: 10 10;
-      animation: flowPacket 1.1s linear infinite;
+      stroke-dasharray: 10 10; animation: flowPacket 1.1s linear infinite;
     }
-    @keyframes flowPacket {
-      from { stroke-dashoffset: 20; }
-      to { stroke-dashoffset: 0; }
-    }
-
-    .wf-node {
-      cursor: pointer;
-      transition: transform 0.2s ease, filter 0.2s ease;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
+    @keyframes flowPacket { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+    .wf-node { cursor: pointer; transition: transform 0.2s ease; transform-box: fill-box; transform-origin: center; }
     .wf-node:hover { transform: translateY(-4px); }
     .wf-node.active rect.node-box {
-      stroke: #2563eb;
-      stroke-width: 2.5;
-      filter: drop-shadow(0 8px 18px rgba(37, 99, 235, 0.18));
+      stroke: #2563eb; stroke-width: 2.5; filter: drop-shadow(0 8px 18px rgba(37, 99, 235, 0.18));
     }
 
-    /* Interactive Stage Inspector Bento */
     .stage-inspector {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 20px;
-      padding: 26px;
-      border-radius: 22px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
-      animation: pageFade 0.35s ease-out;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; padding: 24px;
+      border-radius: 22px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-sm);
     }
     @media (max-width: 860px) { .stage-inspector { grid-template-columns: 1fr; } }
-
     .insp-badge {
       display: inline-block; padding: 4px 12px; border-radius: 999px;
-      background: var(--blue-soft); color: var(--blue-dark);
-      font-size: 12px; font-weight: 800; margin-bottom: 10px;
+      background: var(--blue-soft); color: var(--blue-dark); font-size: 12px; font-weight: 800; margin-bottom: 10px;
     }
-    .insp-title { margin: 0 0 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-    .insp-desc { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
+    .insp-title { margin: 0 0 8px; font-size: 21px; font-weight: 800; }
+    .insp-desc { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
     .insp-bullets { list-style: none; padding: 0; margin: 0; }
-    .insp-bullets li {
-      position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 13.5px; font-weight: 500;
-    }
-    .insp-bullets li::before {
-      content: "✓"; position: absolute; left: 0; color: var(--teal-dark); font-weight: 800;
+    .insp-bullets li { position: relative; padding-left: 20px; margin-bottom: 8px; font-size: 13.5px; color: var(--ink); font-weight: 500; }
+    .insp-bullets li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--teal); font-weight: 800; }
+    .insp-io-box { padding: 18px; border-radius: 16px; background: var(--tile); border: 1px solid var(--border); }
+    .insp-io-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 6px; }
+    .insp-io-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 11px; margin: 0 0 12px; color: var(--ink);
     }
 
-    .insp-io-box {
-      background: var(--tile); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
-      display: flex; flex-direction: column; justify-content: center; gap: 12px;
-    }
-    .io-block {
-      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-    }
-    .io-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
-    .io-val { font-size: 13.5px; font-weight: 700; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .io-arrow { text-align: center; font-weight: 800; color: var(--blue); font-size: 16px; }
-
-    .workflow-footer { text-align: center; margin-top: 28px; }
-
-    /* PAGE 3: INTERACTIVE PREDICTOR & AI COACH */
-    .preset-strip {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      margin-bottom: 18px; padding: 14px 20px; border-radius: 18px;
-      background: var(--surface); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.95);
-    }
-    .preset-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .preset-chip {
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff;
-      color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;
-    }
-    .preset-chip:hover { transform: translateY(-2px); border-color: var(--blue); color: var(--blue-dark); background: var(--blue-soft); }
-
-    .stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
-    @media (max-width: 640px) { .stepper { grid-template-columns: 1fr; } }
+    /* PAGE 3: PREDICTOR & AI COACH */
+    .stepper { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 720px) { .stepper { grid-template-columns: 1fr; } }
     .step-pill {
-      display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px;
-      background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--border);
-      font-size: 13px; font-weight: 700; color: var(--muted); transition: all 0.25s ease;
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 13px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--muted);
     }
-    .step-num {
-      width: 24px; height: 24px; border-radius: 50%; background: var(--tile); border: 1px solid var(--border);
-      display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--muted);
+    .step-pill.active { background: #fff; border-color: var(--teal); color: var(--ink); box-shadow: 0 6px 18px rgba(13, 148, 136, 0.12); }
+    .step-pill.done { background: var(--teal-soft); border-color: #99f6e4; color: var(--teal-dark); }
+    .step-num { width: 25px; height: 25px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--tile); }
+    .step-pill.active .step-num { background: var(--teal); color: #fff; }
+    .step-pill.done .step-num { background: var(--teal-dark); color: #fff; }
+
+    .preset-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 16px; padding: 12px 18px; border-radius: 16px;
+      background: var(--surface); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.96);
     }
-    .step-pill.active { border-color: #99f6e4; background: #fff; color: var(--ink); box-shadow: 0 6px 18px rgba(13, 148, 136, 0.1); }
-    .step-pill.active .step-num { background: var(--teal); border-color: var(--teal); color: #fff; }
-    .step-pill.done { border-color: #bfdbfe; background: #fff; color: var(--blue-dark); }
-    .step-pill.done .step-num { background: var(--blue); border-color: var(--blue); color: #fff; }
-
-    .bento { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 22px; align-items: start; }
-    @media (max-width: 960px) { .bento { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: var(--surface); backdrop-filter: blur(18px); border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 22px; padding: 24px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+    .preset-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .preset-label { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+    .preset-btn {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border); background: #fff;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink); cursor: pointer; transition: all 0.15s;
     }
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .sec-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal-dark); }
-    .sec-title.blue { color: var(--blue-dark); margin-top: 22px; }
-    .sec-sub { font-size: 12px; color: var(--muted); }
+    .preset-btn:hover { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-soft); }
 
-    .slider-grid, .seg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 580px) { .slider-grid, .seg-grid { grid-template-columns: 1fr; } }
+    .workspace-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
+    @media (max-width: 960px) { .workspace-grid { grid-template-columns: 1fr; } }
 
-    .slider-tile, .seg-tile {
-      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 14px; transition: transform 0.18s ease, border-color 0.18s ease;
+    .card {
+      background: var(--surface); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.96); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-md);
     }
-    .slider-tile:hover { transform: translateY(-2px); border-color: #99f6e4; }
-    .seg-tile:hover { transform: translateY(-2px); border-color: #bfdbfe; }
-    .slider-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
-    .val-pill { padding: 2px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-dark); font-size: 12px; font-weight: 800; }
-    input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; height: 6px; }
-    .range-bounds { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .stage-col { display: flex; flex-direction: column; gap: 16px; }
+    .group-head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 12px; }
+    .group-head h3 { margin: 0; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-dark); }
+    .group-head.blue h3 { color: var(--blue-dark); }
+    .group-head span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
 
-    .seg-label { display: block; font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-    .seg-group {
-      display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
-      background: var(--tile); padding: 3px; border-radius: 10px; border: 1px solid var(--border); gap: 3px;
+    .slider-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    @media (max-width: 600px) { .slider-grid { grid-template-columns: 1fr; } }
+    .tile { background: var(--tile); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .tile-top label { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .val-badge { font-size: 12px; font-weight: 800; color: var(--teal-dark); background: var(--teal-soft); padding: 2px 9px; border-radius: 999px; }
+
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: #cbd5e1; outline: none; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 17px; height: 17px; border-radius: 50%;
+      background: var(--teal); border: 2.5px solid #fff; box-shadow: 0 2px 6px rgba(13, 148, 136, 0.45); cursor: pointer;
     }
+    .range-bounds { display: flex; justify-content: space-between; font-size: 10.5px; color: #64748b; margin-top: 4px; }
+
+    .seg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 20px; }
+    @media (max-width: 600px) { .seg-grid { grid-template-columns: 1fr; } }
+    .seg-tile { background: var(--tile); border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; }
+    .seg-title { display: block; font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 7px; }
+    .seg-bar { display: flex; gap: 4px; background: #eef2f6; padding: 3px; border-radius: 9px; }
     .seg-btn {
-      padding: 6px 4px; border: none; border-radius: 7px; background: transparent;
-      font-family: inherit; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.18s; white-space: nowrap;
+      flex: 1; border: none; background: transparent; padding: 6px 4px; border-radius: 7px;
+      font-family: inherit; font-size: 11.5px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.15s;
     }
-    .seg-btn.active { background: #fff; color: var(--blue-dark); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14); }
+    .seg-btn.active { background: #fff; color: var(--blue-dark); font-weight: 800; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
 
-    .action-bar { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 540px) { .action-bar { grid-template-columns: 1fr; } }
-    .cta {
-      position: relative; overflow: hidden; padding: 14px 18px; border: none; border-radius: 13px;
-      font-family: inherit; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer; transition: transform 0.15s, opacity 0.2s;
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .actions { grid-template-columns: 1fr; } }
+    .btn {
+      padding: 13px 16px; border-radius: 13px; border: none; cursor: pointer; font-family: inherit;
+      font-size: 14px; font-weight: 700; color: #fff; transition: transform 0.14s, opacity 0.14s;
     }
-    .cta:hover:not(:disabled) { transform: translateY(-2px); }
-    .cta-predict { background: linear-gradient(135deg, #0d9488, #0f766e); box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28); }
-    .cta-guide { background: linear-gradient(135deg, #2563eb, #4f46e5); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28); }
-    .cta-guide:not(:disabled)::after {
-      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent); animation: sheen 2.6s infinite;
-    }
-    @keyframes sheen { 100% { left: 160%; } }
-    .cta:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
-    .step-hint { margin-top: 10px; text-align: center; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-predict { background: linear-gradient(135deg, #0d9488, #0f766e); box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25); }
+    .btn-coach { background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25); }
+    .step-hint { margin-top: 10px; text-align: center; font-size: 12px; color: var(--muted); font-weight: 600; }
 
-    .stage { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 16px; }
-    .empty-card {
-      text-align: center; padding: 50px 24px; border-radius: 18px;
-      background: var(--surface-solid); border: 1.5px dashed #cbd5e1; color: var(--muted);
+    .error-banner {
+      display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
+      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; margin-bottom: 14px;
     }
-    .pulse-ring {
-      width: 48px; height: 48px; margin: 0 auto 14px; border-radius: 50%;
-      background: var(--teal-soft); border: 2px solid #99f6e4;
-      display: grid; place-items: center; color: var(--teal-dark); font-weight: 800; animation: pulseGlow 2.2s infinite;
+    .empty-state { text-align: center; padding: 34px 18px; border: 1.5px dashed #cbd5e1; border-radius: 16px; background: rgba(248, 250, 252, 0.72); }
+    .empty-icon {
+      width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 12px;
+      background: var(--teal-soft); color: var(--teal-dark); display: grid; place-items: center; font-weight: 800; font-size: 14px;
     }
-    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.25); } 50% { box-shadow: 0 0 0 12px rgba(13, 148, 136, 0); } }
-    .empty-card strong { display: block; color: var(--ink); font-size: 16px; margin-bottom: 6px; }
+    .empty-state h4 { margin: 0 0 6px; font-size: 15.5px; }
+    .empty-state p { margin: 0; font-size: 13px; color: var(--muted); }
 
-    .score-hero {
-      display: none; align-items: center; gap: 20px; padding: 22px; border-radius: 18px;
-      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border: 1px solid #bfdbfe; animation: pageFade 0.4s ease-out;
+    .gauge-box { display: none; text-align: center; padding: 4px 0 8px; }
+    .gauge-wrap { position: relative; width: 172px; height: 172px; margin: 0 auto 10px; }
+    .gauge-wrap svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+    .gauge-bg { fill: none; stroke: #e2e8f0; stroke-width: 12; }
+    .gauge-fg {
+      fill: none; stroke: url(#scoreGrad); stroke-width: 12; stroke-linecap: round;
+      stroke-dasharray: 440; stroke-dashoffset: 440; transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .gauge-box { position: relative; width: 106px; height: 106px; flex-shrink: 0; }
     .gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .gauge-num { font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1; }
-    .gauge-sub { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
-    .score-info h2 { margin: 0 0 4px; font-size: 17px; font-weight: 800; color: var(--teal-dark); }
-    .score-info p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
-    .model-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-size: 11px; font-weight: 700; }
+    .gauge-score { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .gauge-sub { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+    .score-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .mae-chip { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-dark); font-size: 12px; font-weight: 700; }
 
-    .skeleton-box { display: none; padding: 22px; border-radius: 18px; background: var(--surface-solid); border: 1px solid var(--border); }
-    .skel-line {
-      height: 14px; border-radius: 8px; margin-bottom: 12px;
-      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-      background-size: 200% 100%; animation: shimmer 1.3s infinite linear;
+    /* PDF / Print Report Button */
+    .pdf-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid #bfdbfe; background: var(--blue-soft); color: var(--blue-dark);
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s;
     }
-    .skel-line.short { width: 45%; height: 20px; }
-    .skel-line.tall { height: 62px; border-radius: 12px; }
+    .pdf-btn:hover { background: #dbeafe; border-color: var(--blue); transform: translateY(-1px); }
+
+    .skeleton-box { display: none; margin-top: 16px; }
+    .skel-line {
+      height: 14px; border-radius: 8px; margin-bottom: 10px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%; animation: shimmer 1.2s infinite;
+    }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    .guide-card {
-      display: none; padding: 22px; border-radius: 18px;
-      background: var(--surface-solid); border: 1px solid var(--border); animation: pageFade 0.4s ease-out;
-    }
-    .tier-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .tier-badge { padding: 5px 12px; border-radius: 999px; background: var(--indigo-soft); color: var(--blue-dark); font-size: 12px; font-weight: 800; }
-    .ai-tag { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .headline { margin: 0 0 16px; font-size: 14px; font-weight: 600; }
-    .sub-head { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 18px 0 10px; }
+    .coach-panel { display: none; margin-top: 18px; border-top: 1px solid var(--border); padding-top: 18px; }
+    .tier-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .tier-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 12px; font-weight: 800; }
+    .headline-text { margin: 0 0 16px; font-size: 14px; font-weight: 600; color: var(--ink); }
+    .sub-heading { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 16px 0 10px; }
 
-    .lever { padding: 12px 14px; border-radius: 12px; background: var(--tile); border: 1px solid var(--border); margin-bottom: 10px; }
-    .lever-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
-    .gain-pill { padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-dark); border: 1px solid #99f6e4; font-size: 12px; font-weight: 800; white-space: nowrap; }
-    .gain-bar-track { height: 5px; border-radius: 999px; background: #e2e8f0; margin: 7px 0; overflow: hidden; }
-    .gain-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--teal), var(--blue)); width: 0; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-    .lever p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .lever-card { background: var(--tile); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; margin-bottom: 10px; }
+    .lever-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .lever-name { font-size: 13.5px; font-weight: 800; }
+    .gain-pill { font-size: 11.5px; font-weight: 800; color: var(--teal-dark); background: var(--teal-soft); padding: 2px 9px; border-radius: 999px; }
+    .gain-track { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 7px 0; }
+    .gain-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--blue)); border-radius: 999px; transition: width 0.6s ease; }
+    .lever-meta { font-size: 11.5px; font-weight: 700; color: var(--blue-dark); margin-bottom: 4px; }
+    .lever-advice { font-size: 12.5px; color: var(--muted); margin: 0; }
 
-    .timeline { list-style: none; padding: 0; margin: 0; }
-    .timeline li { position: relative; padding-left: 28px; margin-bottom: 10px; font-size: 13px; }
-    .timeline li span {
-      position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%;
-      background: var(--blue-soft); color: var(--blue-dark); font-size: 11px; font-weight: 800; display: grid; place-items: center;
+    .roadmap-list { list-style: none; padding: 0; margin: 0; }
+    .roadmap-list li {
+      position: relative; padding: 10px 12px 10px 38px; background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 8px; font-size: 12.5px; color: var(--ink);
     }
-    .error-box { display: none; padding: 12px 14px; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 13px; }
+    .roadmap-list li span.day-num {
+      position: absolute; left: 10px; top: 10px; width: 20px; height: 20px; border-radius: 6px;
+      background: var(--indigo-soft); color: var(--blue-dark); font-size: 11px; font-weight: 800; display: grid; place-items: center;
+    }
+    .encourage-box { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--teal-soft); color: var(--teal-dark); font-size: 12.5px; font-weight: 600; }
 
-    /* Catchy Frosted-Glass Footer */
-    .glass-footer {
-      margin-top: 48px;
-      padding: 28px 30px;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.76);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
-      display: grid;
-      grid-template-columns: 1.3fr 1.1fr 0.9fr;
-      gap: 24px;
-      align-items: start;
+    /* Saved Prediction History Card */
+    .history-card {
+      padding: 18px 20px; border-radius: 20px; background: var(--surface); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.96); box-shadow: var(--shadow-sm);
     }
-    @media (max-width: 820px) {
-      .glass-footer { grid-template-columns: 1fr; }
+    .history-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .history-title-wrap { display: flex; align-items: center; gap: 8px; }
+    .history-title { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .history-count { padding: 2px 8px; border-radius: 999px; background: var(--indigo-soft); color: var(--blue-dark); font-size: 11px; font-weight: 800; }
+    .history-clear-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
-    .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .footer-desc { margin: 0; font-size: 13px; color: var(--muted); max-width: 34ch; }
-    .footer-head {
-      font-size: 11.5px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--ink); margin: 0 0 12px;
+    .history-clear-btn:hover { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .history-empty { margin: 0; font-size: 12.5px; color: var(--muted); padding: 10px 12px; border-radius: 12px; background: var(--tile); border: 1px dashed var(--border); }
+    .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 2px; }
+    .history-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px;
+      border-radius: 12px; background: #fff; border: 1px solid var(--border); transition: all 0.15s;
     }
-    .stack-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-    .stack-pill {
-      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      background: #ffffff; border: 1px solid var(--border); color: var(--muted);
+    .history-item:hover { border-color: #93c5fd; }
+    .history-item.active-item { border-color: var(--blue); background: var(--blue-soft); }
+    .history-main { min-width: 0; flex: 1; cursor: pointer; }
+    .history-top-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+    .history-score { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .history-delta { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; }
+    .history-delta.up { background: var(--teal-soft); color: var(--teal-dark); border: 1px solid #99f6e4; }
+    .history-delta.down { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .history-delta.flat { background: #f1f5f9; color: var(--muted); border: 1px solid var(--border); }
+    .history-guide-tag { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--indigo-soft); color: var(--blue-dark); }
+    .history-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-time { font-size: 10.5px; color: #64748b; margin-top: 2px; }
+    .history-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .history-load-btn {
+      border: 1px solid #bfdbfe; background: #fff; color: var(--blue-dark);
+      border-radius: 8px; padding: 4px 9px; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .footer-links { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-    .footer-link {
-      border: none; background: transparent; padding: 3px 0; font-family: inherit;
-      font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: color 0.15s;
+    .history-load-btn:hover { background: var(--blue-soft); }
+    .history-del-btn {
+      border: none; background: transparent; color: #94a3b8; font-size: 15px; line-height: 1;
+      padding: 4px 6px; border-radius: 6px; cursor: pointer;
     }
-    .footer-link:hover { color: var(--blue-dark); }
-    .footer-bottom {
-      grid-column: 1 / -1;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .status-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px;
-      background: var(--teal-soft); color: var(--teal-dark);
-      border: 1px solid #99f6e4; font-weight: 700; font-size: 11.5px;
+    .history-del-btn:hover { background: #fee2e2; color: #b91c1c; }
+
+    /* Print / Save-as-PDF Styles (Offline Fallback) */
+    .print-report-header { display: none; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #ffffff !important; padding: 0 !important; color: #0f172a !important; }
+      .student-bg, .student-pattern, .nav-wrap, .stepper, .preset-bar,
+      .workspace-grid > .card, .glass-footer, .history-card,
+      #emptyState, #skeletonBox, #errorBox, .no-print { display: none !important; }
+      .shell { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .page-view { display: none !important; }
+      #page-predictor { display: block !important; }
+      .workspace-grid { display: block !important; }
+      .print-report-header {
+        display: block !important; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0;
+      }
+      .print-report-header h1 { margin: 0 0 4px; font-size: 20px; color: #0f172a; }
+      .print-report-meta { font-size: 11.5px; color: #475569; margin-bottom: 10px; }
+      .print-profile-grid {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; font-size: 11px;
+        background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px;
+      }
+      .card, .lever-card, .roadmap-list li { box-shadow: none !important; break-inside: avoid; }
     }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
-  <div class="aurora">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <div class="student-bg"></div>
+  <div class="student-pattern"></div>
 
-  <!-- STICKY NAVIGATION -->
+  <!-- Sticky Navigation -->
   <div class="nav-wrap">
     <nav class="navbar">
-      <div class="brand" data-go="home">
+      <div class="brand" onclick="navigateTo('home')">
         <div class="brand-icon">EP</div>
-        <span class="brand-name">EduPulse AI</span>
+        <div>
+          <span class="brand-name">EduPulse AI</span>
+          <span class="brand-tag">Student Success Studio</span>
+        </div>
       </div>
       <div class="nav-links">
-        <button type="button" class="nav-link active" data-go="home">Home</button>
-        <button type="button" class="nav-link" data-go="workflow">How It Works</button>
-        <button type="button" class="nav-cta" data-go="predictor">Predictor &amp; AI Coach</button>
+        <button class="nav-link active" id="nav-home" onclick="navigateTo('home')">Home</button>
+        <button class="nav-link" id="nav-workflow" onclick="navigateTo('workflow')">How It Works</button>
+        <button class="nav-cta" id="nav-predictor" onclick="navigateTo('predictor')">Predictor &amp; AI Coach</button>
       </div>
     </nav>
   </div>
 
   <div class="shell">
     <!-- PAGE 1: HOME -->
-    <main id="page-home" class="page-view active">
-      <section class="hero-section">
-        <div class="hero-pill"><span class="pulse-dot"></span> ML + LangChain Academic Performance Platform</div>
-        <h1 class="hero-title">Predict Exam Scores. <span>Unlock Personalized AI Coaching.</span></h1>
-        <p class="hero-sub">Built on 6,555 cleaned student records, EduPulse AI combines a 96.01% Adjusted R² Ridge Regression pipeline with counterfactual What-If simulation and live LangChain Gemini coaching.</p>
-
-        <div class="hero-actions">
-          <button type="button" class="btn-hero-primary" data-go="predictor">Launch Predictor &amp; AI Guide &rarr;</button>
-          <button type="button" class="btn-hero-ghost" data-go="workflow">View Architecture Diagram &rarr;</button>
+    <section class="page-view active" id="page-home">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill"><span class="pulse-dot"></span> Ridge ML (96.04% R²) + LangChain Gemini Coach</div>
+          <h1 class="hero-title">Turn Student Habits Into <span>Clear Exam Gains</span></h1>
+          <p class="hero-sub">
+            Forecast final exam scores from 12 academic and support factors, quantify exact What-If point gains, and generate a personalized 7-day study roadmap.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-hero-primary" onclick="navigateTo('predictor')">Launch Predictor &amp; AI Coach &rarr;</button>
+            <button class="btn-hero-ghost" onclick="navigateTo('workflow')">Explore 5-Stage Pipeline</button>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <p class="kpi-val">96.04%</p>
+              <p class="kpi-lbl">Holdout R² Accuracy</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-val">&plusmn;0.53 pts</p>
+              <p class="kpi-lbl">Average Error (MAE)</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-val">7-Step</p>
+              <p class="kpi-lbl">Live AI Study Plan</p>
+            </div>
+          </div>
         </div>
 
-        <div class="kpi-row">
-          <div class="kpi-card">
-            <p class="kpi-val">96.01%</p>
-            <p class="kpi-lbl">Holdout Adjusted R² Accuracy</p>
-          </div>
-          <div class="kpi-card">
-            <p class="kpi-val">±0.53 pts</p>
-            <p class="kpi-lbl">Mean Absolute Prediction Error</p>
-          </div>
-          <div class="kpi-card">
-            <p class="kpi-val">12 → AI</p>
-            <p class="kpi-lbl">Core Predictors to Structured Guide</p>
-          </div>
+        <!-- Crisp Student Study Illustration Card (Never Blank) -->
+        <div class="hero-visual-card">
+          <svg class="hero-svg" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Students collaborating with books, laptop, and AI exam analytics">
+            <defs>
+              <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="55%" stop-color="#ecfdf5"/>
+                <stop offset="100%" stop-color="#fefce8"/>
+              </linearGradient>
+              <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0d9488"/>
+                <stop offset="100%" stop-color="#2563eb"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="560" height="440" rx="20" fill="url(#heroBg)"/>
+            <circle cx="95" cy="90" r="64" fill="#99f6e4" opacity="0.35"/>
+            <circle cx="475" cy="340" r="78" fill="#bfdbfe" opacity="0.45"/>
+
+            <!-- Floating Analytics Card Top Left -->
+            <g transform="translate(26, 26)">
+              <rect width="184" height="78" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+              <text x="16" y="25" font-size="11" font-weight="700" fill="#64748b" font-family="Plus Jakarta Sans, sans-serif">PREDICTED SCORE</text>
+              <text x="16" y="56" font-size="26" font-weight="800" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif">76.4</text>
+              <rect x="86" y="37" width="82" height="22" rx="11" fill="#ecfdf5"/>
+              <text x="97" y="52" font-size="11" font-weight="800" fill="#0d9488" font-family="Plus Jakarta Sans, sans-serif">+4.2 pts ROI</text>
+            </g>
+
+            <!-- Floating Graduation Cap Badge Top Right -->
+            <g transform="translate(362, 26)">
+              <rect width="172" height="70" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+              <circle cx="32" cy="35" r="18" fill="#eff6ff"/>
+              <path d="M21 33l11-5 11 5-11 5-11-5z" fill="#2563eb"/>
+              <path d="M25 36v5c0 2 3 4 7 4s7-2 7-4v-5" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+              <text x="58" y="32" font-size="11" font-weight="800" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">LangChain Coach</text>
+              <text x="58" y="48" font-size="10.5" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">7-Day Plan Ready</text>
+            </g>
+
+            <!-- Study Desk -->
+            <rect x="65" y="325" width="430" height="16" rx="8" fill="#cbd5e1"/>
+            <rect x="85" y="341" width="390" height="8" rx="4" fill="#e2e8f0"/>
+
+            <!-- Stack of Textbooks Left -->
+            <rect x="92" y="295" width="76" height="14" rx="4" fill="#2563eb"/>
+            <rect x="96" y="309" width="72" height="16" rx="4" fill="#0d9488"/>
+            <rect x="102" y="299" width="36" height="4" rx="2" fill="#bfdbfe"/>
+            <rect x="105" y="314" width="40" height="4" rx="2" fill="#99f6e4"/>
+
+            <!-- Student 1 (Left, Studying with Laptop) -->
+            <g transform="translate(155, 145)">
+              <path d="M40 92c0-20 18-32 42-32s42 12 42 32v88H40V92z" fill="#2563eb"/>
+              <circle cx="82" cy="40" r="26" fill="#fed7aa"/>
+              <path d="M56 36c2-18 16-28 30-26 14 2 22 12 22 24-8-6-18-8-30-6-8 1-16 4-22 8z" fill="#1e293b"/>
+              <circle cx="74" cy="42" r="2.5" fill="#0f172a"/>
+              <circle cx="91" cy="42" r="2.5" fill="#0f172a"/>
+              <path d="M77 51c3 3 8 3 11 0" stroke="#9a3412" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <polygon points="56,120 132,120 144,174 44,174" fill="#334155"/>
+              <polygon points="62,125 126,125 134,166 54,166" fill="#f8fafc"/>
+              <rect x="70" y="135" width="46" height="6" rx="3" fill="#0d9488"/>
+              <rect x="70" y="146" width="32" height="5" rx="2.5" fill="#94a3b8"/>
+              <rect x="34" y="174" width="120" height="7" rx="3.5" fill="#64748b"/>
+            </g>
+
+            <!-- Student 2 (Right, Taking Notes) -->
+            <g transform="translate(295, 152)">
+              <path d="M26 88c0-20 17-30 38-30s38 10 38 30v85H26V88z" fill="#0d9488"/>
+              <circle cx="64" cy="36" r="25" fill="#fdba74"/>
+              <path d="M38 35c0-18 13-29 28-29 14 0 25 11 25 27-7-5-16-8-27-7-10 1-19 4-26 9z" fill="#312e81"/>
+              <circle cx="56" cy="38" r="2.5" fill="#0f172a"/>
+              <circle cx="72" cy="38" r="2.5" fill="#0f172a"/>
+              <path d="M59 47c3 3 7 3 10 0" stroke="#9a3412" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <rect x="16" y="148" width="84" height="25" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+              <line x1="58" y1="148" x2="58" y2="173" stroke="#cbd5e1" stroke-width="1.5"/>
+              <rect x="24" y="155" width="24" height="3" rx="1.5" fill="#2563eb"/>
+              <rect x="24" y="162" width="20" height="3" rx="1.5" fill="#94a3b8"/>
+              <rect x="66" y="155" width="24" height="3" rx="1.5" fill="#0d9488"/>
+            </g>
+
+            <!-- Coffee Cup Right -->
+            <rect x="435" y="295" width="28" height="30" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+            <path d="M463 302h6a4 4 0 0 1 0 12h-6" stroke="#cbd5e1" stroke-width="2.5" fill="none"/>
+
+            <!-- Bottom Progress Pill -->
+            <g transform="translate(110, 368)">
+              <rect width="340" height="46" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+              <circle cx="24" cy="23" r="10" fill="url(#cardGrad)"/>
+              <path d="M20 23l3 3 5-6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <text x="44" y="21" font-size="11.5" font-weight="800" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">6,555 Verified Student Profiles</text>
+              <text x="44" y="36" font-size="10.5" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">Attendance, Study Hours, Tutoring &amp; Support Levers</text>
+            </g>
+          </svg>
         </div>
-      </section>
+      </div>
+
+      <!-- 3-Card Value Bento -->
+      <div class="bento-3">
+        <div class="bento-card">
+          <div class="bento-icon" style="background: var(--teal-soft); color: var(--teal-dark);">01</div>
+          <h3>12-Factor Academic Profile</h3>
+          <p>Balances study hours, attendance, prior scores, tutoring, and home/resource environment in one clean workspace.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" style="background: var(--blue-soft); color: var(--blue-dark);">02</div>
+          <h3>What-If Counterfactual Math</h3>
+          <p>Simulates realistic habit upgrades directly through the Ridge pipeline so every study tip has a proven point gain.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" style="background: var(--amber-soft); color: var(--amber);">03</div>
+          <h3>PDF Export &amp; History</h3>
+          <p>Tracks prediction deltas over time in your browser and downloads clean PDF study reports straight to your device.</p>
+        </div>
+      </div>
 
       <footer class="glass-footer">
         <div>
@@ -482,7 +655,7 @@
             <div class="brand-icon" style="width:32px;height:32px;font-size:13px;">EP</div>
             <span class="brand-name">EduPulse AI</span>
           </div>
-          <p class="footer-desc">Combining a 96.01% Adjusted R² Ridge Regression pipeline with counterfactual simulation and live LangChain Gemini coaching.</p>
+          <p class="footer-desc">Combining a 96.04% R² Ridge Regression pipeline with counterfactual simulation and live LangChain Gemini coaching.</p>
         </div>
 
         <div>
@@ -499,9 +672,9 @@
         <div>
           <p class="footer-head">Explore Pages</p>
           <div class="footer-links">
-            <button type="button" class="footer-link" data-go="home">Home Overview</button>
-            <button type="button" class="footer-link" data-go="workflow">Architecture Diagram</button>
-            <button type="button" class="footer-link" data-go="predictor">Predictor &amp; AI Coach</button>
+            <button type="button" class="footer-link" onclick="navigateTo('home')">Home Overview</button>
+            <button type="button" class="footer-link" onclick="navigateTo('workflow')">Architecture Diagram</button>
+            <button type="button" class="footer-link" onclick="navigateTo('predictor')">Predictor &amp; AI Coach</button>
           </div>
         </div>
 
@@ -510,426 +683,508 @@
           <span class="status-badge"><span class="pulse-dot"></span> ML Pipeline + Live API Ready</span>
         </div>
       </footer>
-    </main>
+    </section>
 
-    <!-- PAGE 2: DRAMATIC INTERACTIVE WORKFLOW DIAGRAM -->
-    <main id="page-workflow" class="page-view">
+    <!-- PAGE 2: HOW IT WORKS -->
+    <section class="page-view" id="page-workflow">
       <div class="section-header">
-        <span class="section-kicker">Interactive Data &amp; AI Pipeline</span>
-        <h2>How Data Flows From Raw CSV to Your Study Guide</h2>
-        <p>Click any stage in the animated diagram below to inspect how data is cleaned, transformed, predicted, and turned into an AI action plan.</p>
+        <span class="section-kicker">Interactive System Architecture</span>
+        <h2>How EduPulse AI Works</h2>
+        <p>Click any stage in the live pipeline below to inspect the exact data transformation, ML scoring, and LangChain coaching step.</p>
       </div>
 
       <div class="diagram-canvas">
         <div class="flow-svg-wrap">
-          <svg viewBox="0 0 1100 200" width="100%" style="min-width: 780px;" role="img" aria-label="Animated 5-stage ML and LangChain data workflow diagram">
+          <svg viewBox="0 0 1100 185" width="100%" style="min-width: 760px;">
             <defs>
               <linearGradient id="flowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#0d9488"/>
-                <stop offset="100%" stop-color="#2563eb"/>
+                <stop offset="0%" stop-color="#0d9488" />
+                <stop offset="50%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#4f46e5" />
               </linearGradient>
             </defs>
 
-            <line x1="185" y1="100" x2="235" y2="100" class="flow-line-bg"/>
-            <line x1="185" y1="100" x2="235" y2="100" class="flow-line-anim"/>
+            <path class="flow-line-bg" d="M 190 92 L 235 92 M 415 92 L 460 92 M 640 92 L 685 92 M 865 92 L 910 92" />
+            <path class="flow-line-anim" d="M 190 92 L 235 92 M 415 92 L 460 92 M 640 92 L 685 92 M 865 92 L 910 92" />
 
-            <line x1="405" y1="100" x2="455" y2="100" class="flow-line-bg"/>
-            <line x1="405" y1="100" x2="455" y2="100" class="flow-line-anim"/>
-
-            <line x1="625" y1="100" x2="675" y2="100" class="flow-line-bg"/>
-            <line x1="625" y1="100" x2="675" y2="100" class="flow-line-anim"/>
-
-            <line x1="845" y1="100" x2="895" y2="100" class="flow-line-bg"/>
-            <line x1="845" y1="100" x2="895" y2="100" class="flow-line-anim"/>
-
-            <g class="wf-node active" data-stage="0">
-              <rect class="node-box" x="15" y="32" width="170" height="136" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-              <rect x="31" y="48" width="76" height="22" rx="11" fill="#f1f5f9"/>
-              <text x="69" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">STAGE 1</text>
-              <text x="31" y="96" font-size="15" font-weight="800" fill="#0f172a">EDA &amp; Cleaning</text>
-              <text x="31" y="118" font-size="12" fill="#475569">6,607 → 6,555 rows</text>
-              <text x="31" y="136" font-size="12" fill="#475569">12 key predictors</text>
+            <g class="wf-node active" id="wf-node-0" onclick="selectStage(0)">
+              <rect class="node-box" x="10" y="34" width="180" height="116" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+              <rect x="24" y="48" width="60" height="22" rx="11" fill="#ecfdf5" />
+              <text x="54" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif">STEP 1</text>
+              <text x="24" y="96" font-size="14" font-weight="800" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Student Profile</text>
+              <text x="24" y="116" font-size="11.5" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">12 Validated Inputs</text>
+              <text x="24" y="133" font-size="11" font-weight="600" fill="#0d9488" font-family="Plus Jakarta Sans, sans-serif">Click to inspect &rarr;</text>
             </g>
 
-            <g class="wf-node" data-stage="1">
-              <rect class="node-box" x="235" y="32" width="170" height="136" rx="18" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
-              <rect x="251" y="48" width="76" height="22" rx="11" fill="#ccfbf1"/>
-              <text x="289" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">STAGE 2</text>
-              <text x="251" y="96" font-size="15" font-weight="800" fill="#0f172a">Transformer</text>
-              <text x="251" y="118" font-size="12" fill="#475569">Impute + Encode</text>
-              <text x="251" y="136" font-size="12" fill="#475569">+ StandardScaler</text>
+            <g class="wf-node" id="wf-node-1" onclick="selectStage(1)">
+              <rect class="node-box" x="235" y="34" width="180" height="116" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+              <rect x="249" y="48" width="60" height="22" rx="11" fill="#eff6ff" />
+              <text x="279" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="Plus Jakarta Sans, sans-serif">STEP 2</text>
+              <text x="249" y="96" font-size="14" font-weight="800" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Preprocessing</text>
+              <text x="249" y="116" font-size="11.5" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">ColumnTransformer</text>
+              <text x="249" y="133" font-size="11" font-weight="600" fill="#2563eb" font-family="Plus Jakarta Sans, sans-serif">Click to inspect &rarr;</text>
             </g>
 
-            <g class="wf-node" data-stage="2">
-              <rect class="node-box" x="455" y="32" width="170" height="136" rx="18" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
-              <rect x="471" y="48" width="76" height="22" rx="11" fill="#ccfbf1"/>
-              <text x="509" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">STAGE 3</text>
-              <text x="471" y="96" font-size="15" font-weight="800" fill="#0f172a">Ridge ML</text>
-              <text x="471" y="118" font-size="12" fill="#475569">96.01% Adj. R²</text>
-              <text x="471" y="136" font-size="12" fill="#475569">±0.53 pts MAE</text>
+            <g class="wf-node" id="wf-node-2" onclick="selectStage(2)">
+              <rect class="node-box" x="460" y="34" width="180" height="116" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+              <rect x="474" y="48" width="60" height="22" rx="11" fill="#ecfdf5" />
+              <text x="504" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif">STEP 3</text>
+              <text x="474" y="96" font-size="14" font-weight="800" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">Ridge ML Model</text>
+              <text x="474" y="116" font-size="11.5" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">96.04% Holdout R²</text>
+              <text x="474" y="133" font-size="11" font-weight="600" fill="#0d9488" font-family="Plus Jakarta Sans, sans-serif">Click to inspect &rarr;</text>
             </g>
 
-            <g class="wf-node" data-stage="3">
-              <rect class="node-box" x="675" y="32" width="170" height="136" rx="18" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-              <rect x="691" y="48" width="76" height="22" rx="11" fill="#dbeafe"/>
-              <text x="729" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">STAGE 4</text>
-              <text x="691" y="96" font-size="15" font-weight="800" fill="#0f172a">What-If Engine</text>
-              <text x="691" y="118" font-size="12" fill="#475569">Counterfactual</text>
-              <text x="691" y="136" font-size="12" fill="#475569">+pt Gain Ranking</text>
+            <g class="wf-node" id="wf-node-3" onclick="selectStage(3)">
+              <rect class="node-box" x="685" y="34" width="180" height="116" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+              <rect x="699" y="48" width="60" height="22" rx="11" fill="#eef2ff" />
+              <text x="729" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#4338ca" font-family="Plus Jakarta Sans, sans-serif">STEP 4</text>
+              <text x="699" y="96" font-size="14" font-weight="800" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">What-If Levers</text>
+              <text x="699" y="116" font-size="11.5" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">Counterfactual ROI</text>
+              <text x="699" y="133" font-size="11" font-weight="600" fill="#4338ca" font-family="Plus Jakarta Sans, sans-serif">Click to inspect &rarr;</text>
             </g>
 
-            <g class="wf-node" data-stage="4">
-              <rect class="node-box" x="895" y="32" width="190" height="136" rx="18" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
-              <rect x="911" y="48" width="84" height="22" rx="11" fill="#e0e7ff"/>
-              <text x="953" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">STAGE 5</text>
-              <text x="911" y="96" font-size="15" font-weight="800" fill="#0f172a">LangChain AI</text>
-              <text x="911" y="118" font-size="12" fill="#475569">Gemini Coach</text>
-              <text x="911" y="136" font-size="12" fill="#475569">5-Step Action Plan</text>
+            <g class="wf-node" id="wf-node-4" onclick="selectStage(4)">
+              <rect class="node-box" x="910" y="34" width="180" height="116" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+              <rect x="924" y="48" width="60" height="22" rx="11" fill="#eff6ff" />
+              <text x="954" y="63" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="Plus Jakarta Sans, sans-serif">STEP 5</text>
+              <text x="924" y="96" font-size="14" font-weight="800" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif">LangChain AI</text>
+              <text x="924" y="116" font-size="11.5" font-weight="600" fill="#475569" font-family="Plus Jakarta Sans, sans-serif">7-Day Study Coach</text>
+              <text x="924" y="133" font-size="11" font-weight="600" fill="#2563eb" font-family="Plus Jakarta Sans, sans-serif">Click to inspect &rarr;</text>
             </g>
           </svg>
         </div>
       </div>
 
-      <div id="stage-inspector" class="stage-inspector">
-        <div>
-          <span id="insp-badge" class="insp-badge">STAGE 1 · DATA HYGIENE &amp; SELECTION</span>
-          <h3 id="insp-title" class="insp-title">EDA, Outlier Removal &amp; 12-Feature Selection</h3>
-          <p id="insp-desc" class="insp-desc">Raw student records are audited with ANOVA F-tests, correlation heatmaps, and Z-score outlier filtering to eliminate unexplainable noise before modeling.</p>
-          <ul id="insp-bullets" class="insp-bullets">
-            <li>Drops 1 impossible score (101) and 51 |z| &gt; 3 tail outliers (0.79% of rows).</li>
-            <li>Mode-imputes 229 missing categorical values in Teacher Quality &amp; Parent Education.</li>
-            <li>Selects the 12 strongest predictors based on OLS standardized beta &amp; ANOVA.</li>
-          </ul>
+      <div class="stage-inspector" id="stageInspector"></div>
+    </section>
+
+    <!-- PAGE 3: PREDICTOR & AI COACH -->
+    <section class="page-view" id="page-predictor">
+      <div class="stepper">
+        <div class="step-pill active" id="step-1"><span class="step-num">1</span> Configure Student Profile</div>
+        <div class="step-pill" id="step-2"><span class="step-num">2</span> Run Ridge ML Forecast</div>
+        <div class="step-pill" id="step-3"><span class="step-num">3</span> Generate LangChain AI Guide</div>
+      </div>
+
+      <div class="preset-bar">
+        <div class="preset-group">
+          <span class="preset-label">Quick Student Presets:</span>
+          <button type="button" class="preset-btn" onclick="applyPreset('balanced')">Balanced Student</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('atRisk')">At-Risk / Low Attendance</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('achiever')">High-Achiever</button>
         </div>
-        <div class="insp-io-box">
-          <div class="io-block">
-            <div class="io-lbl">Stage Input</div>
-            <div id="insp-in" class="io-val">StudentPerformanceFactors.csv (6,607 × 20)</div>
+        <span style="font-size: 12px; color: var(--muted); font-weight: 600;">12-Feature Ridge Pipeline &middot; Live Gemini 2.5 Flash</span>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="card">
+          <div class="group-head">
+            <h3>1 &middot; Study &amp; Academic Metrics</h3>
+            <span>Drag sliders to adjust</span>
           </div>
-          <div class="io-arrow">&darr;</div>
-          <div class="io-block">
-            <div class="io-lbl">Stage Output</div>
-            <div id="insp-out" class="io-val">StudentPerformanceFactors_12feat_clean.csv (6,555 × 13)</div>
+
+          <div class="slider-grid">
+            <div class="tile">
+              <div class="tile-top"><label for="Hours_Studied">Hours Studied / Wk</label><span class="val-badge" id="val_Hours_Studied">22 hrs</span></div>
+              <input type="range" id="Hours_Studied" min="1" max="44" value="22" />
+              <div class="range-bounds"><span>1 hr</span><span>44 hrs</span></div>
+            </div>
+            <div class="tile">
+              <div class="tile-top"><label for="Attendance">Attendance Rate</label><span class="val-badge" id="val_Attendance">91%</span></div>
+              <input type="range" id="Attendance" min="60" max="100" value="91" />
+              <div class="range-bounds"><span>60%</span><span>100%</span></div>
+            </div>
+            <div class="tile">
+              <div class="tile-top"><label for="Previous_Scores">Previous Scores</label><span class="val-badge" id="val_Previous_Scores">66</span></div>
+              <input type="range" id="Previous_Scores" min="50" max="100" value="66" />
+              <div class="range-bounds"><span>50</span><span>100</span></div>
+            </div>
+            <div class="tile">
+              <div class="tile-top"><label for="Tutoring_Sessions">Tutoring Sessions / Mo</label><span class="val-badge" id="val_Tutoring_Sessions">3</span></div>
+              <input type="range" id="Tutoring_Sessions" min="0" max="8" value="3" />
+              <div class="range-bounds"><span>0</span><span>8</span></div>
+            </div>
+          </div>
+
+          <div class="group-head blue">
+            <h3>2 &middot; Support, Resources &amp; Mindset</h3>
+            <span>Select one option per card</span>
+          </div>
+
+          <div class="seg-grid">
+            <div class="seg-tile" data-field="Access_to_Resources">
+              <span class="seg-title">Access to Resources</span>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn" data-val="Low">Low</button>
+                <button type="button" class="seg-btn active" data-val="Medium">Medium</button>
+                <button type="button" class="seg-btn" data-val="High">High</button>
+              </div>
+            </div>
+            <div class="seg-tile" data-field="Parental_Involvement">
+              <span class="seg-title">Parental Involvement</span>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn" data-val="Low">Low</button>
+                <button type="button" class="seg-btn active" data-val="Medium">Medium</button>
+                <button type="button" class="seg-btn" data-val="High">High</button>
+              </div>
+            </div>
+            <div class="seg-tile" data-field="Motivation_Level">
+              <span class="seg-title">Motivation Level</span>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn" data-val="Low">Low</button>
+                <button type="button" class="seg-btn active" data-val="Medium">Medium</button>
+                <button type="button" class="seg-btn" data-val="High">High</button>
+              </div>
+            </div>
+            <div class="seg-tile" data-field="Peer_Influence">
+              <span class="seg-title">Peer Influence</span>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn" data-val="Negative">Negative</button>
+                <button type="button" class="seg-btn active" data-val="Neutral">Neutral</button>
+                <button type="button" class="seg-btn" data-val="Positive">Positive</button>
+              </div>
+            </div>
+            <div class="seg-tile" data-field="Teacher_Quality">
+              <span class="seg-title">Teacher Quality</span>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn" data-val="Low">Low</button>
+                <button type="button" class="seg-btn active" data-val="Medium">Medium</button>
+                <button type="button" class="seg-btn" data-val="High">High</button>
+              </div>
+            </div>
+            <div class="seg-tile" data-field="Family_Income">
+              <span class="seg-title">Family Income</span>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn" data-val="Low">Low</button>
+                <button type="button" class="seg-btn active" data-val="Medium">Medium</button>
+                <button type="button" class="seg-btn" data-val="High">High</button>
+              </div>
+            </div>
+            <div class="seg-tile" data-field="Parental_Education_Level">
+              <span class="seg-title">Parental Education</span>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn" data-val="High School">High School</button>
+                <button type="button" class="seg-btn active" data-val="College">College</button>
+                <button type="button" class="seg-btn" data-val="Postgraduate">Postgrad</button>
+              </div>
+            </div>
+            <div class="seg-tile" data-field="Internet_Access">
+              <span class="seg-title">Internet Access</span>
+              <div class="seg-bar">
+                <button type="button" class="seg-btn" data-val="No">No</button>
+                <button type="button" class="seg-btn active" data-val="Yes">Yes</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="predictBtn" class="btn btn-predict" onclick="runPrediction()">1. Predict Exam Score</button>
+            <button type="button" id="coachBtn" class="btn btn-coach" onclick="runAiCoach()" disabled>2. Generate AI Study Guide</button>
+          </div>
+          <div id="stepHint" class="step-hint">Run Step 1 first to unlock the live LangChain AI Guide.</div>
+        </div>
+
+        <div class="stage-col">
+          <div class="card">
+            <div id="errorBox" class="error-banner"></div>
+
+            <div id="emptyState" class="empty-state">
+              <div class="empty-icon">ML</div>
+              <h4>Awaiting ML Prediction</h4>
+              <p>Adjust the sliders or choose a preset, then click <strong>1. Predict Exam Score</strong> to run the Ridge model.</p>
+            </div>
+
+            <div id="print-report-header" class="print-report-header">
+              <h1>EduPulse AI &middot; Student Performance &amp; Study Guide Report</h1>
+              <div id="print-report-meta" class="print-report-meta"></div>
+              <div id="print-profile-grid" class="print-profile-grid"></div>
+            </div>
+
+            <div id="gaugeBox" class="gauge-box">
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 160 160">
+                  <defs>
+                    <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#0d9488" />
+                      <stop offset="100%" stop-color="#2563eb" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="gauge-bg" cx="80" cy="80" r="70"></circle>
+                  <circle id="gaugeRing" class="gauge-fg" cx="80" cy="80" r="70"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <div id="scoreVal" class="gauge-score">--</div>
+                  <div class="gauge-sub">OUT OF 100</div>
+                </div>
+              </div>
+              <div class="score-actions">
+                <div id="errorMargin" class="mae-chip">&plusmn;0.53 pts (Holdout MAE)</div>
+                <button type="button" class="pdf-btn no-print" onclick="exportReportPDF()">&#11015; Download Report PDF</button>
+              </div>
+            </div>
+
+            <div id="skeletonBox" class="skeleton-box">
+              <div class="skel-line" style="width: 45%;"></div>
+              <div class="skel-line" style="width: 92%;"></div>
+              <div class="skel-line" style="width: 78%;"></div>
+              <div class="skel-line" style="width: 85%;"></div>
+            </div>
+
+            <div id="coachPanel" class="coach-panel">
+              <div class="tier-row">
+                <div id="tierBadge" class="tier-pill">--</div>
+                <button type="button" class="pdf-btn no-print" onclick="exportReportPDF()">&#11015; Download PDF</button>
+              </div>
+              <p id="coachHeadline" class="headline-text"></p>
+              <div class="sub-heading">Top 3 High-ROI Improvements (What-If ML)</div>
+              <div id="leversContainer"></div>
+              <div class="sub-heading">Personalized 7-Day Study Roadmap</div>
+              <ul id="weeklyPlanList" class="roadmap-list"></ul>
+              <div id="encouragementNote" class="encourage-box"></div>
+            </div>
+          </div>
+
+          <!-- Saved Prediction History Card -->
+          <div id="history-card" class="history-card no-print">
+            <div class="history-head">
+              <div class="history-title-wrap">
+                <h3 class="history-title">Saved Prediction History</h3>
+                <span id="history-count" class="history-count">0</span>
+              </div>
+              <button type="button" id="clear-history-btn" class="history-clear-btn" style="display:none;">Clear All</button>
+            </div>
+            <div id="history-container"></div>
           </div>
         </div>
       </div>
-
-      <div class="workflow-footer">
-        <button type="button" class="btn-hero-primary" data-go="predictor">Try the Live Predictor &rarr;</button>
-      </div>
-    </main>
-
-    <!-- PAGE 3: INTERACTIVE PREDICTOR & AI COACH -->
-    <main id="page-predictor" class="page-view">
-      <div class="section-header">
-        <span class="section-kicker">Live Interactive Workspace</span>
-        <h2>Predict &amp; Generate Your Study Guide</h2>
-        <p>Run Step 1 to forecast the exam score with Ridge ML, then click Step 2 to generate your LangChain study guide.</p>
-      </div>
-
-      <div class="preset-strip">
-        <span style="font-size:13px;font-weight:700;">Try a Student Persona:</span>
-        <div class="preset-bar">
-          <button type="button" class="preset-chip" data-preset="risk">At-Risk Student</button>
-          <button type="button" class="preset-chip" data-preset="avg">Average Student</button>
-          <button type="button" class="preset-chip" data-preset="top">Top Performer</button>
-        </div>
-      </div>
-
-      <nav class="stepper" aria-label="Workflow steps">
-        <div id="st-1" class="step-pill active"><span class="step-num">1</span> Configure Student Profile</div>
-        <div id="st-2" class="step-pill"><span class="step-num">2</span> Run Ridge ML Forecast</div>
-        <div id="st-3" class="step-pill"><span class="step-num">3</span> Generate LangChain AI Guide</div>
-      </nav>
-
-      <div class="bento">
-        <section class="panel">
-          <form id="predict-form">
-            <div class="sec-head">
-              <span class="sec-title">1 · Study &amp; Academic Metrics</span>
-              <span class="sec-sub">Drag sliders to adjust</span>
-            </div>
-
-            <div class="slider-grid">
-              <div class="slider-tile">
-                <div class="slider-top"><span>Hours Studied / Wk</span><span id="v-Hours_Studied" class="val-pill">18 hrs</span></div>
-                <input id="Hours_Studied" name="Hours_Studied" type="range" min="1" max="44" value="18" />
-                <div class="range-bounds"><span>1 hr</span><span>44 hrs</span></div>
-              </div>
-              <div class="slider-tile">
-                <div class="slider-top"><span>Attendance Rate</span><span id="v-Attendance" class="val-pill">78%</span></div>
-                <input id="Attendance" name="Attendance" type="range" min="60" max="100" value="78" />
-                <div class="range-bounds"><span>60%</span><span>100%</span></div>
-              </div>
-              <div class="slider-tile">
-                <div class="slider-top"><span>Previous Scores</span><span id="v-Previous_Scores" class="val-pill">75</span></div>
-                <input id="Previous_Scores" name="Previous_Scores" type="range" min="50" max="100" value="75" />
-                <div class="range-bounds"><span>50</span><span>100</span></div>
-              </div>
-              <div class="slider-tile">
-                <div class="slider-top"><span>Tutoring Sessions / Mo</span><span id="v-Tutoring_Sessions" class="val-pill">1</span></div>
-                <input id="Tutoring_Sessions" name="Tutoring_Sessions" type="range" min="0" max="8" value="1" />
-                <div class="range-bounds"><span>0</span><span>8</span></div>
-              </div>
-            </div>
-
-            <div class="sec-head">
-              <span class="sec-title blue">2 · Support, Resources &amp; Mindset</span>
-            </div>
-            <div class="seg-grid" id="seg-container"></div>
-
-            <div class="action-bar">
-              <button id="predict-btn" class="cta cta-predict" type="submit">1. Predict Exam Score</button>
-              <button id="guide-btn" class="cta cta-guide" type="button" disabled>2. Generate AI Guide</button>
-            </div>
-            <div id="step-hint" class="step-hint">Run Step 1 first to unlock the live LangChain AI Guide.</div>
-          </form>
-        </section>
-
-        <aside class="panel stage">
-          <div id="error-box" class="error-box"></div>
-
-          <div id="empty-card" class="empty-card">
-            <div class="pulse-ring">ML</div>
-            <strong>Awaiting ML Prediction</strong>
-            Adjust the sliders or choose a preset, then click <b>1. Predict Exam Score</b> to run the Ridge model.
-          </div>
-
-          <div id="score-hero" class="score-hero" aria-live="polite">
-            <div class="gauge-box">
-              <svg viewBox="0 0 100 100" width="106" height="106">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" stroke-width="10" />
-                <circle id="gauge-arc" cx="50" cy="50" r="42" fill="none" stroke="url(#grad)" stroke-width="10"
-                        stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"
-                        transform="rotate(-90 50 50)" style="transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);" />
-                <defs>
-                  <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#0d9488" />
-                    <stop offset="100%" stop-color="#2563eb" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div class="gauge-center">
-                <div id="score-val" class="gauge-num">0.0</div>
-                <div class="gauge-sub">/ 100</div>
-              </div>
-            </div>
-            <div class="score-info">
-              <h2>Predicted Exam Score</h2>
-              <p id="score-err">Expected error: ±0.53 pts</p>
-              <span class="model-tag">Ridge ML · 96.01% Adj. R²</span>
-            </div>
-          </div>
-
-          <div id="skeleton-box" class="skeleton-box">
-            <div class="skel-line short"></div>
-            <div class="skel-line"></div>
-            <div class="skel-line tall"></div>
-            <div class="skel-line tall"></div>
-            <div class="skel-line"></div>
-          </div>
-
-          <div id="guide-card" class="guide-card" aria-live="polite">
-            <div class="tier-row">
-              <span id="tier-badge" class="tier-badge">--</span>
-              <span class="ai-tag">Powered by LangChain + Gemini</span>
-            </div>
-            <p id="guide-headline" class="headline"></p>
-            <div class="sub-head">Top ML-Simulated What-If Levers</div>
-            <div id="levers-list"></div>
-            <div class="sub-head">Personalized 5-Step Weekly Plan</div>
-            <ol id="plan-list" class="timeline"></ol>
-          </div>
-        </aside>
-      </div>
-    </main>
+    </section>
   </div>
 
   <script>
-    const API_BASE = (window.location.protocol === "file:" || window.location.port === "5500")
-      ? "http://127.0.0.1:8000"
-      : "";
+    const API_BASE =
+      window.location.protocol === "file:" || window.location.port === "5500"
+        ? "http://127.0.0.1:8000"
+        : "";
 
-    function showPage(pageName, pushHash = true) {
-      document.querySelectorAll(".page-view").forEach((el) => el.classList.remove("active"));
-      const target = document.getElementById("page-" + pageName) || document.getElementById("page-home");
+    let latestScore = null;
+    let latestStudentSnapshot = null;
+    let latestGuide = null;
+    const HISTORY_KEY = "edupulse_prediction_history_v1";
+    const MAX_HISTORY_ITEMS = 20;
+    let activeHistoryId = null;
+    const sliderUnits = { Hours_Studied: " hrs", Attendance: "%", Previous_Scores: "", Tutoring_Sessions: "" };
+
+    function navigateTo(pageId, pushHash = true) {
+      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-link, .nav-cta").forEach(b => b.classList.remove("active"));
+      const target = document.getElementById("page-" + pageId) || document.getElementById("page-home");
       target.classList.add("active");
-
-      document.querySelectorAll(".nav-link").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.go === pageName);
-      });
-      if (pushHash) history.replaceState(null, "", "#" + pageName);
+      const navBtn = document.getElementById("nav-" + pageId);
+      if (navBtn) navBtn.classList.add("active");
+      if (pushHash) history.replaceState(null, "", "#" + pageId);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.querySelectorAll("[data-go]").forEach((el) => {
-      el.addEventListener("click", () => showPage(el.dataset.go));
-    });
-
     const initialHash = window.location.hash.replace("#", "");
     if (["home", "workflow", "predictor"].includes(initialHash)) {
-      showPage(initialHash, false);
+      navigateTo(initialHash, false);
     }
 
-    const workflowStages = [
+    const stages = [
       {
-        badge: "STAGE 1 · DATA HYGIENE & SELECTION",
-        title: "EDA, Outlier Removal & 12-Feature Selection",
-        desc: "Raw student records are audited with ANOVA F-tests, correlation heatmaps, and Z-score outlier filtering to eliminate unexplainable noise before modeling.",
+        badge: "Stage 1 of 5 · Data Ingestion",
+        title: "Student Profile Input (12 Validated Features)",
+        desc: "Captures 4 continuous study/academic metrics and 8 ordinal or binary support attributes.",
         bullets: [
-          "Drops 1 impossible score (101) and 51 |z| > 3 tail outliers (0.79% of rows).",
-          "Mode-imputes 229 missing categorical values in Teacher Quality & Parent Education.",
-          "Selects the 12 strongest predictors based on OLS standardized beta & ANOVA."
+          "Numeric sliders enforce dataset bounds (Hours Studied 1–44, Attendance 60–100%).",
+          "Segmented pills prevent invalid category typos before hitting the backend.",
+          "Pydantic v2 validates every field strictly on FastAPI."
         ],
-        input: "StudentPerformanceFactors.csv (6,607 × 20)",
-        output: "StudentPerformanceFactors_12feat_clean.csv (6,555 × 13)"
+        inLabel: "Frontend JSON Payload",
+        inCode: '{ "Hours_Studied": 22, "Attendance": 91, "Previous_Scores": 66, "Tutoring_Sessions": 3 }',
+        outLabel: "Validated Schema",
+        outCode: "StudentInput -> 12 clean columns ready for ColumnTransformer"
       },
       {
-        badge: "STAGE 2 · ZERO-LEAKAGE PREPROCESSING",
-        title: "Scikit-Learn ColumnTransformer Pipeline",
-        desc: "Imputation, ordinal encoding, and standard scaling are bundled inside ColumnTransformer and fit strictly on 80% training folds—never touching test data.",
+        badge: "Stage 2 of 5 · Feature Engineering",
+        title: "Scikit-Learn ColumnTransformer",
+        desc: "Transforms raw numeric and categorical inputs inside a unified joblib pipeline.",
         bullets: [
-          "Numeric branch: SimpleImputer(median) → StandardScaler().",
-          "Ordinal branch: OrdinalEncoder(Low/Med/High, High Sch/College/Postgrad) → StandardScaler().",
-          "Binary branch: OrdinalEncoder(No/Yes) for Internet_Access."
+          "StandardScaler normalizes Hours Studied, Attendance, Previous Scores, and Tutoring.",
+          "OrdinalEncoder maps Low/Medium/High and Parental Education levels numerically.",
+          "OneHotEncoder converts Internet_Access without data leakage."
         ],
-        input: "Raw JSON student profile from FastAPI",
-        output: "12-dim scaled numeric feature vector"
+        inLabel: "Raw Student DataFrame",
+        inCode: "1 row x 12 mixed numeric + string columns",
+        outLabel: "Scaled Feature Vector",
+        outCode: "Transformed numeric matrix X_scaled ready for Ridge regression"
       },
       {
-        badge: "STAGE 3 · REGULARIZED ML MODEL",
-        title: "Ridge Regression Tuned via 5-Fold CV",
-        desc: "Five regression algorithms are benchmarked across 5-fold cross-validation; GridSearchCV tunes Ridge (alpha = 1.0) as the highest-accuracy model.",
+        badge: "Stage 3 of 5 · Predictive ML",
+        title: "Ridge Regression Model (alpha = 1.0)",
+        desc: "Trained on 6,555 z-score cleaned student records with 96.04% holdout R² accuracy.",
         bullets: [
-          "Outperforms KNN, degree-2 Polynomials, and tree ensembles on additive features.",
-          "Achieves 96.01% Adjusted R² and ±0.53 pts MAE on unseen 20% holdout data.",
-          "Exposed via Step 1 button at POST /predict."
+          "L2 regularization stabilizes weights across all 12 independent predictors.",
+          "Achieves 0.67 RMSE and +/-0.53 MAE on unseen holdout test students.",
+          "Returns predicted_exam_score bounded cleanly to [0, 100]."
         ],
-        input: "Scaled 12-feature vector",
-        output: "Predicted Exam_Score (e.g., 71.40 / 100)"
+        inLabel: "Scaled Matrix X",
+        inCode: "model.predict(pd.DataFrame([student_dict]))",
+        outLabel: "ML Prediction Output",
+        outCode: '{ "predicted_exam_score": 68.42, "expected_error_margin": "+/-0.53 pts" }'
       },
       {
-        badge: "STAGE 4 · COUNTERFACTUAL SIMULATION",
-        title: "Quantitative What-If Lever Engine",
-        desc: "Before calling any LLM, Python runs realistic habit-improvement scenarios through the trained Ridge model to measure exact point gains.",
+        badge: "Stage 4 of 5 · Counterfactual Simulation",
+        title: "What-If ROI Lever Engine",
+        desc: "Simulates realistic improvements on controllable habits directly through the Ridge model.",
         bullets: [
-          "Tests +10% Attendance, +5 hrs/wk Study, +1 Tutoring Session, High Resources & Motivation.",
-          "Ranks the top 3 highest-ROI levers specific to this student's current profile.",
-          "Prevents LLM hallucination by supplying exact ML-computed +pt deltas."
+          "Tests +10% Attendance, +5 Hours Studied, +1 Tutoring Session, and Resource/Motivation boosts.",
+          "Computes exact predicted point gain (new_score - base_score) for each lever.",
+          "Ranks and passes the Top 3 highest-ROI levers to the AI Coach."
         ],
-        input: "Student profile + base ML score (71.40)",
-        output: "Top 3 levers (e.g., Attendance +1.95 pts, Study +1.47 pts)"
+        inLabel: "Base Score + Student Dict",
+        inCode: "compute_what_if_levers(model, student_dict, base_score)",
+        outLabel: "Top 3 ML-Backed Levers",
+        outCode: '[{ "factor": "Attendance", "gain_pts": +1.98 }, ...]'
       },
       {
-        badge: "STAGE 5 · LANGCHAIN STRUCTURED AI",
-        title: "Live Gemini Study Coach (Structured Output)",
-        desc: "Triggered strictly by Step 2 (POST /generate-guide), LangChain combines the ML score and What-If levers into a tailored 5-step weekly action plan.",
+        badge: "Stage 5 of 5 · Generative AI Coaching",
+        title: "LangChain + Gemini 2.5 Flash Coach",
+        desc: "Converts the ML score and What-If levers into a structured 7-day study roadmap.",
         bullets: [
-          "Uses ChatPromptTemplate + ChatGoogleGenerativeAI with GOOGLE_API_KEY from .env.",
-          "Enforces Pydantic with_structured_output(StudyActionGuide) schema.",
-          "Renders Performance Tier badge, What-If gain bars, and 5-step weekly timeline."
+          "Uses LangChain .with_structured_output(StudyActionGuide) for reliable JSON.",
+          "Anchors every recommendation to the student's actual numbers and Internet access.",
+          "Delivers executive diagnosis, 3 tactical lever plans, and 7-day schedule."
         ],
-        input: "Predicted score + Top 3 ML What-If deltas",
-        output: "StudyActionGuide JSON rendered in UI"
+        inLabel: "LangChain Prompt Context",
+        inCode: "predicted_exam_score + student_dict + top_3_levers",
+        outLabel: "Structured StudyActionGuide",
+        outCode: '{ "performance_tier": "On-Track", "weekly_plan": [7 days...] }'
       }
     ];
 
-    document.querySelectorAll(".wf-node").forEach((node) => {
-      node.addEventListener("click", () => {
-        document.querySelectorAll(".wf-node").forEach((n) => n.classList.remove("active"));
-        node.classList.add("active");
-        const s = workflowStages[Number(node.dataset.stage)];
-        document.getElementById("insp-badge").textContent = s.badge;
-        document.getElementById("insp-title").textContent = s.title;
-        document.getElementById("insp-desc").textContent = s.desc;
-        document.getElementById("insp-bullets").innerHTML = s.bullets.map((b) => `<li>${b}</li>`).join("");
-        document.getElementById("insp-in").textContent = s.input;
-        document.getElementById("insp-out").textContent = s.output;
+    function selectStage(idx) {
+      document.querySelectorAll(".wf-node").forEach((el, i) => el.classList.toggle("active", i === idx));
+      const s = stages[idx];
+      document.getElementById("stageInspector").innerHTML = `
+        <div>
+          <span class="insp-badge">${s.badge}</span>
+          <h3 class="insp-title">${s.title}</h3>
+          <p class="insp-desc">${s.desc}</p>
+          <ul class="insp-bullets">${s.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+        </div>
+        <div class="insp-io-box">
+          <p class="insp-io-label">${s.inLabel}</p>
+          <div class="insp-io-code">${s.inCode}</div>
+          <p class="insp-io-label">${s.outLabel}</p>
+          <div class="insp-io-code" style="margin-bottom:0;">${s.outCode}</div>
+        </div>
+      `;
+    }
+    selectStage(0);
+
+    function setStepper(activeIdx) {
+      [1, 2, 3].forEach(i => {
+        const el = document.getElementById("step-" + i);
+        el.classList.remove("active", "done");
+        if (i < activeIdx) el.classList.add("done");
+        else if (i === activeIdx) el.classList.add("active");
       });
-    });
-
-    const categoricalFields = [
-      { name: "Access_to_Resources", label: "Access to Resources", opts: ["Low", "Medium", "High"], def: "Medium" },
-      { name: "Parental_Involvement", label: "Parental Involvement", opts: ["Low", "Medium", "High"], def: "Medium" },
-      { name: "Motivation_Level", label: "Motivation Level", opts: ["Low", "Medium", "High"], def: "Medium" },
-      { name: "Peer_Influence", label: "Peer Influence", opts: ["Negative", "Neutral", "Positive"], def: "Neutral" },
-      { name: "Teacher_Quality", label: "Teacher Quality", opts: ["Low", "Medium", "High"], def: "Medium" },
-      { name: "Family_Income", label: "Family Income", opts: ["Low", "Medium", "High"], def: "Medium" },
-      { name: "Parental_Education_Level", label: "Parent Education", opts: ["High School", "College", "Postgraduate"], def: "College" },
-      { name: "Internet_Access", label: "Internet Access", opts: ["No", "Yes"], def: "Yes" },
-    ];
-
-    const state = {
-      Hours_Studied: 18, Attendance: 78, Previous_Scores: 75, Tutoring_Sessions: 1,
-      Access_to_Resources: "Medium", Parental_Involvement: "Medium", Motivation_Level: "Medium",
-      Peer_Influence: "Neutral", Teacher_Quality: "Medium", Family_Income: "Medium",
-      Parental_Education_Level: "College", Internet_Access: "Yes",
-    };
-
-    const segContainer = document.getElementById("seg-container");
-    const predictBtn = document.getElementById("predict-btn");
-    const guideBtn = document.getElementById("guide-btn");
-    const stepHint = document.getElementById("step-hint");
-    const emptyCard = document.getElementById("empty-card");
-    const scoreHero = document.getElementById("score-hero");
-    const skelBox = document.getElementById("skeleton-box");
-    const guideCard = document.getElementById("guide-card");
-    const errBox = document.getElementById("error-box");
-    const gaugeArc = document.getElementById("gauge-arc");
-    const st1 = document.getElementById("st-1");
-    const st2 = document.getElementById("st-2");
-    const st3 = document.getElementById("st-3");
-    const CIRC = 2 * Math.PI * 42;
-    let lastPrediction = null;
-
-    categoricalFields.forEach((f) => {
-      const tile = document.createElement("div");
-      tile.className = "seg-tile";
-      const lbl = document.createElement("span");
-      lbl.className = "seg-label";
-      lbl.textContent = f.label;
-      const grp = document.createElement("div");
-      grp.className = "seg-group";
-      grp.dataset.field = f.name;
-
-      f.opts.forEach((opt) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "seg-btn" + (opt === f.def ? " active" : "");
-        b.textContent = opt === "High School" ? "High Sch." : (opt === "Postgraduate" ? "Postgrad" : opt);
-        b.dataset.value = opt;
-        b.addEventListener("click", () => {
-          grp.querySelectorAll(".seg-btn").forEach((x) => x.classList.remove("active"));
-          b.classList.add("active");
-          state[f.name] = opt;
-          invalidateGuide();
-        });
-        grp.appendChild(b);
-      });
-
-      tile.appendChild(lbl);
-      tile.appendChild(grp);
-      segContainer.appendChild(tile);
-    });
-
-    function setStepper(step) {
-      st1.className = "step-pill " + (step >= 2 ? "done" : "active");
-      st2.className = "step-pill " + (step === 2 ? "active" : (step > 2 ? "done" : ""));
-      st3.className = "step-pill " + (step === 3 ? "done" : "");
     }
 
     function invalidateGuide() {
-      lastPrediction = null;
-      guideBtn.disabled = true;
-      guideCard.style.display = "none";
-      skelBox.style.display = "none";
+      latestScore = null;
+      latestStudentSnapshot = null;
+      latestGuide = null;
+      document.getElementById("coachBtn").disabled = true;
+      document.getElementById("coachPanel").style.display = "none";
+      document.getElementById("skeletonBox").style.display = "none";
       setStepper(1);
-      stepHint.textContent = "Profile updated — click Step 1 to refresh ML prediction.";
+      document.getElementById("stepHint").textContent = "Profile updated — click Step 1 to refresh ML prediction.";
+    }
+
+    Object.keys(sliderUnits).forEach(id => {
+      const el = document.getElementById(id);
+      const badge = document.getElementById("val_" + id);
+      el.addEventListener("input", () => {
+        badge.textContent = el.value + sliderUnits[id];
+        invalidateGuide();
+      });
+    });
+
+    document.querySelectorAll(".seg-tile").forEach(tile => {
+      tile.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          tile.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          invalidateGuide();
+        });
+      });
+    });
+
+    const presets = {
+      balanced: {
+        Hours_Studied: 22, Attendance: 91, Previous_Scores: 66, Tutoring_Sessions: 3,
+        Access_to_Resources: "Medium", Parental_Involvement: "Medium", Motivation_Level: "Medium",
+        Peer_Influence: "Neutral", Teacher_Quality: "Medium", Family_Income: "Medium",
+        Parental_Education_Level: "College", Internet_Access: "Yes"
+      },
+      atRisk: {
+        Hours_Studied: 10, Attendance: 68, Previous_Scores: 56, Tutoring_Sessions: 0,
+        Access_to_Resources: "Low", Parental_Involvement: "Low", Motivation_Level: "Low",
+        Peer_Influence: "Negative", Teacher_Quality: "Low", Family_Income: "Low",
+        Parental_Education_Level: "High School", Internet_Access: "No"
+      },
+      achiever: {
+        Hours_Studied: 34, Attendance: 98, Previous_Scores: 91, Tutoring_Sessions: 4,
+        Access_to_Resources: "High", Parental_Involvement: "High", Motivation_Level: "High",
+        Peer_Influence: "Positive", Teacher_Quality: "High", Family_Income: "High",
+        Parental_Education_Level: "Postgraduate", Internet_Access: "Yes"
+      }
+    };
+
+    function applyStateToForm(profile) {
+      Object.keys(sliderUnits).forEach(id => {
+        const el = document.getElementById(id);
+        el.value = profile[id];
+        document.getElementById("val_" + id).textContent = profile[id] + sliderUnits[id];
+      });
+      document.querySelectorAll(".seg-tile").forEach(tile => {
+        const field = tile.dataset.field;
+        tile.querySelectorAll(".seg-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.val === profile[field]);
+        });
+      });
+    }
+
+    function applyPreset(name) {
+      applyStateToForm(presets[name]);
+      invalidateGuide();
+    }
+
+    function getStudentPayload() {
+      const data = {
+        Hours_Studied: Number(document.getElementById("Hours_Studied").value),
+        Attendance: Number(document.getElementById("Attendance").value),
+        Previous_Scores: Number(document.getElementById("Previous_Scores").value),
+        Tutoring_Sessions: Number(document.getElementById("Tutoring_Sessions").value)
+      };
+      document.querySelectorAll(".seg-tile").forEach(tile => {
+        data[tile.dataset.field] = tile.querySelector(".seg-btn.active").dataset.val;
+      });
+      return data;
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      if (!msg) { box.style.display = "none"; return; }
+      box.textContent = msg;
+      box.style.display = "block";
     }
 
     function animateCount(el, target) {
       const start = performance.now();
-      const dur = 650;
+      const dur = 600;
       function tick(now) {
         const p = Math.min(1, (now - start) / dur);
         const eased = 1 - Math.pow(1 - p, 3);
@@ -939,146 +1194,453 @@
       requestAnimationFrame(tick);
     }
 
-    const unitMap = { Hours_Studied: " hrs", Attendance: "%", Previous_Scores: "", Tutoring_Sessions: "" };
-    ["Hours_Studied", "Attendance", "Previous_Scores", "Tutoring_Sessions"].forEach((id) => {
-      const el = document.getElementById(id);
-      const pill = document.getElementById("v-" + id);
-      el.addEventListener("input", () => {
-        state[id] = Number(el.value);
-        pill.textContent = el.value + unitMap[id];
-        invalidateGuide();
+    function renderGuideData(guide) {
+      document.getElementById("tierBadge").textContent = guide.performance_tier;
+      document.getElementById("coachHeadline").textContent = guide.headline;
+
+      const maxGain = Math.max(...guide.top_levers.map(l => Number(l.ml_predicted_gain_pts) || 0.5), 1);
+      const leversEl = document.getElementById("leversContainer");
+      leversEl.innerHTML = "";
+      guide.top_levers.forEach(lv => {
+        const pct = Math.min(100, Math.max(12, (Number(lv.ml_predicted_gain_pts) / maxGain) * 100));
+        const card = document.createElement("div");
+        card.className = "lever-card";
+        card.innerHTML = `
+          <div class="lever-top">
+            <span class="lever-name">${lv.factor.replace(/_/g, " ")}</span>
+            <span class="gain-pill">+${Number(lv.ml_predicted_gain_pts).toFixed(2)} pts</span>
+          </div>
+          <div class="gain-track"><div class="gain-fill" data-w="${pct}%"></div></div>
+          <div class="lever-meta">${lv.current_value} &rarr; ${lv.target_value}</div>
+          <p class="lever-advice">${lv.practical_advice}</p>
+        `;
+        leversEl.appendChild(card);
       });
+
+      const planEl = document.getElementById("weeklyPlanList");
+      planEl.innerHTML = "";
+      guide.weekly_plan.forEach((step, idx) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span class="day-num">${idx + 1}</span>${step}`;
+        planEl.appendChild(li);
+      });
+
+      const encEl = document.getElementById("encouragementNote");
+      if (guide.encouragement_note) {
+        encEl.textContent = guide.encouragement_note;
+        encEl.style.display = "block";
+      } else {
+        encEl.style.display = "none";
+      }
+
+      document.getElementById("coachPanel").style.display = "block";
+      requestAnimationFrame(() => {
+        document.querySelectorAll(".gain-fill").forEach(bar => {
+          bar.style.width = bar.dataset.w;
+        });
+      });
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(items) {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(items.slice(0, MAX_HISTORY_ITEMS)));
+      } catch {}
+    }
+
+    function formatHistoryTime(iso) {
+      try {
+        return new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      } catch {
+        return iso;
+      }
+    }
+
+    function renderHistory() {
+      const items = loadHistory();
+      const container = document.getElementById("history-container");
+      const countEl = document.getElementById("history-count");
+      const clearBtn = document.getElementById("clear-history-btn");
+
+      countEl.textContent = items.length;
+      clearBtn.style.display = items.length ? "inline-block" : "none";
+
+      if (!items.length) {
+        container.innerHTML = `<p class="history-empty">No saved predictions yet. Run Step 1 to start tracking score changes over time.</p>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="history-list">` + items.map((item, idx) => {
+        const prev = items[idx + 1];
+        let deltaHtml = "";
+        if (prev) {
+          const diff = Number((item.score - prev.score).toFixed(2));
+          if (diff > 0) deltaHtml = `<span class="history-delta up">+${diff.toFixed(2)} pts</span>`;
+          else if (diff < 0) deltaHtml = `<span class="history-delta down">${diff.toFixed(2)} pts</span>`;
+          else deltaHtml = `<span class="history-delta flat">0.00 pts</span>`;
+        }
+        const guideTag = item.guide ? `<span class="history-guide-tag">AI Guide Saved</span>` : "";
+        const activeClass = item.id === activeHistoryId ? " active-item" : "";
+        const s = item.student;
+        return `
+          <div class="history-item${activeClass}">
+            <div class="history-main" onclick="restoreHistoryEntry('${item.id}')">
+              <div class="history-top-row">
+                <span class="history-score">${Number(item.score).toFixed(2)} / 100</span>
+                ${deltaHtml}
+                ${guideTag}
+              </div>
+              <div class="history-meta">Att ${s.Attendance}% &middot; ${s.Hours_Studied} hrs/wk &middot; Prev ${s.Previous_Scores} &middot; Res ${s.Access_to_Resources}</div>
+              <div class="history-time">${formatHistoryTime(item.timestamp)}</div>
+            </div>
+            <div class="history-actions">
+              <button type="button" class="history-load-btn" onclick="restoreHistoryEntry('${item.id}')">Load</button>
+              <button type="button" class="history-del-btn" title="Delete entry" onclick="deleteHistoryEntry('${item.id}')">&times;</button>
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    function restoreHistoryEntry(id) {
+      const items = loadHistory();
+      const entry = items.find(x => x.id === id);
+      if (!entry) return;
+
+      activeHistoryId = entry.id;
+      applyStateToForm(entry.student);
+      showError("");
+      document.getElementById("skeletonBox").style.display = "none";
+
+      latestScore = entry.score;
+      latestStudentSnapshot = { ...entry.student };
+      document.getElementById("emptyState").style.display = "none";
+      document.getElementById("gaugeBox").style.display = "block";
+      animateCount(document.getElementById("scoreVal"), entry.score);
+      document.getElementById("errorMargin").textContent = entry.error_margin || "±0.53 pts (Holdout MAE)";
+
+      const offset = 440 - (440 * Math.min(100, Math.max(0, entry.score))) / 100;
+      requestAnimationFrame(() => {
+        document.getElementById("gaugeRing").style.strokeDashoffset = offset;
+      });
+      document.getElementById("coachBtn").disabled = false;
+
+      latestGuide = entry.guide || null;
+      if (entry.guide) {
+        renderGuideData(entry.guide);
+        setStepper(3);
+        document.getElementById("stepHint").textContent = "Restored saved prediction and AI Study Guide from history.";
+      } else {
+        document.getElementById("coachPanel").style.display = "none";
+        setStepper(2);
+        document.getElementById("stepHint").textContent = "Restored saved prediction — click Step 2 to generate an AI Guide.";
+      }
+      renderHistory();
+    }
+
+    function deleteHistoryEntry(id) {
+      const filtered = loadHistory().filter(x => x.id !== id);
+      if (activeHistoryId === id) activeHistoryId = null;
+      saveHistory(filtered);
+      renderHistory();
+    }
+
+    document.getElementById("clear-history-btn").addEventListener("click", () => {
+      localStorage.removeItem(HISTORY_KEY);
+      activeHistoryId = null;
+      renderHistory();
     });
 
-    const presets = {
-      risk: {
-        Hours_Studied: 9, Attendance: 64, Previous_Scores: 58, Tutoring_Sessions: 0,
-        Access_to_Resources: "Low", Parental_Involvement: "Low", Motivation_Level: "Low",
-        Peer_Influence: "Negative", Teacher_Quality: "Low", Family_Income: "Low",
-        Parental_Education_Level: "High School", Internet_Access: "No",
-      },
-      avg: {
-        Hours_Studied: 20, Attendance: 80, Previous_Scores: 75, Tutoring_Sessions: 1,
-        Access_to_Resources: "Medium", Parental_Involvement: "Medium", Motivation_Level: "Medium",
-        Peer_Influence: "Neutral", Teacher_Quality: "Medium", Family_Income: "Medium",
-        Parental_Education_Level: "College", Internet_Access: "Yes",
-      },
-      top: {
-        Hours_Studied: 32, Attendance: 96, Previous_Scores: 92, Tutoring_Sessions: 3,
-        Access_to_Resources: "High", Parental_Involvement: "High", Motivation_Level: "High",
-        Peer_Influence: "Positive", Teacher_Quality: "High", Family_Income: "High",
-        Parental_Education_Level: "Postgraduate", Internet_Access: "Yes",
-      },
-    };
+    function exportReportPDF() {
+      if (latestScore === null || !latestStudentSnapshot) return;
+      const profile = latestStudentSnapshot;
 
-    document.querySelectorAll(".preset-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const p = presets[chip.dataset.preset];
-        Object.assign(state, p);
-        ["Hours_Studied", "Attendance", "Previous_Scores", "Tutoring_Sessions"].forEach((id) => {
-          document.getElementById(id).value = state[id];
-          document.getElementById("v-" + id).textContent = state[id] + unitMap[id];
+      // Direct local PDF file download via jsPDF
+      if (window.jspdf && window.jspdf.jsPDF) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: "mm", format: "a4" });
+        const pageW = doc.internal.pageSize.getWidth();
+        const margin = 15;
+        const maxW = pageW - margin * 2;
+        let y = 16;
+
+        const ensureSpace = (needed = 12) => {
+          if (y + needed > 280) {
+            doc.addPage();
+            y = 18;
+          }
+        };
+
+        // Header Banner
+        doc.setFillColor(13, 148, 136);
+        doc.roundedRect(margin, y, maxW, 20, 3, 3, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14);
+        doc.text("EduPulse AI - Student Exam & Study Guide Report", margin + 5, y + 8.5);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.text(`Generated: ${new Date().toLocaleString()}`, margin + 5, y + 15);
+        y += 27;
+
+        // Score Summary Box
+        doc.setFillColor(239, 246, 255);
+        doc.setDrawColor(191, 219, 254);
+        doc.roundedRect(margin, y, maxW, 20, 3, 3, "FD");
+        doc.setTextColor(15, 23, 42);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text(`Predicted Exam Score: ${latestScore.toFixed(2)} / 100`, margin + 5, y + 8.5);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.5);
+        doc.setTextColor(71, 85, 105);
+        const tierTxt = latestGuide ? ` | Tier: ${latestGuide.performance_tier}` : "";
+        doc.text(`Ridge ML (96.04% R2) | Error Margin: +/-0.53 pts${tierTxt}`, margin + 5, y + 15);
+        y += 28;
+
+        // Student Profile Grid
+        doc.setTextColor(15, 118, 110);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10.5);
+        doc.text("STUDENT PROFILE (12 INPUT FACTORS)", margin, y);
+        y += 6;
+
+        const labels = [
+          ["Hours Studied", `${profile.Hours_Studied} hrs/wk`],
+          ["Attendance", `${profile.Attendance}%`],
+          ["Previous Scores", `${profile.Previous_Scores}`],
+          ["Tutoring Sessions", `${profile.Tutoring_Sessions}/mo`],
+          ["Access to Resources", profile.Access_to_Resources],
+          ["Parental Involvement", profile.Parental_Involvement],
+          ["Motivation Level", profile.Motivation_Level],
+          ["Peer Influence", profile.Peer_Influence],
+          ["Teacher Quality", profile.Teacher_Quality],
+          ["Family Income", profile.Family_Income],
+          ["Parental Education", profile.Parental_Education_Level],
+          ["Internet Access", profile.Internet_Access]
+        ];
+
+        doc.setFontSize(9.5);
+        labels.forEach(([k, v], i) => {
+          const colX = i % 2 === 0 ? margin : margin + maxW / 2 + 2;
+          if (i % 2 === 0) ensureSpace(7);
+          doc.setFont("helvetica", "bold");
+          doc.setTextColor(15, 23, 42);
+          doc.text(`${k}:`, colX, y);
+          doc.setFont("helvetica", "normal");
+          doc.setTextColor(71, 85, 105);
+          doc.text(String(v), colX + 42, y);
+          if (i % 2 === 1) y += 6;
         });
-        categoricalFields.forEach((f) => {
-          const grp = segContainer.querySelector(`.seg-group[data-field="${f.name}"]`);
-          grp.querySelectorAll(".seg-btn").forEach((btn) => {
-            btn.classList.toggle("active", btn.dataset.value === state[f.name]);
+        y += 6;
+
+        // AI Coach Section (if generated)
+        if (latestGuide) {
+          ensureSpace(22);
+          doc.setTextColor(29, 78, 216);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10.5);
+          doc.text("AI COACH DIAGNOSIS", margin, y);
+          y += 5.5;
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9.5);
+          doc.setTextColor(15, 23, 42);
+          const headLines = doc.splitTextToSize(latestGuide.headline || "", maxW);
+          doc.text(headLines, margin, y);
+          y += headLines.length * 4.8 + 5;
+
+          ensureSpace(16);
+          doc.setTextColor(15, 118, 110);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10.5);
+          doc.text("TOP WHAT-IF IMPROVEMENTS", margin, y);
+          y += 6;
+
+          (latestGuide.top_levers || []).forEach(lv => {
+            const adviceLines = doc.splitTextToSize(lv.practical_advice || "", maxW - 4);
+            ensureSpace(12 + adviceLines.length * 4.5);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9.5);
+            doc.setTextColor(15, 23, 42);
+            doc.text(
+              `${lv.factor.replace(/_/g, " ")} (${lv.current_value} -> ${lv.target_value})  [+${Number(lv.ml_predicted_gain_pts).toFixed(2)} pts]`,
+              margin,
+              y
+            );
+            y += 4.8;
+            doc.setFont("helvetica", "normal");
+            doc.setTextColor(71, 85, 105);
+            doc.text(adviceLines, margin + 2, y);
+            y += adviceLines.length * 4.5 + 3.5;
           });
-        });
-        invalidateGuide();
-      });
-    });
 
-    document.getElementById("predict-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      predictBtn.disabled = true;
-      predictBtn.textContent = "Running Model...";
-      errBox.style.display = "none";
-      guideCard.style.display = "none";
+          ensureSpace(16);
+          doc.setTextColor(29, 78, 216);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10.5);
+          doc.text("PERSONALIZED 7-DAY STUDY ROADMAP", margin, y);
+          y += 6;
+
+          (latestGuide.weekly_plan || []).forEach((step, idx) => {
+            const stepLines = doc.splitTextToSize(`${idx + 1}. ${step}`, maxW - 2);
+            ensureSpace(stepLines.length * 4.6 + 3);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9.5);
+            doc.setTextColor(15, 23, 42);
+            doc.text(stepLines, margin + 1, y);
+            y += stepLines.length * 4.6 + 2.5;
+          });
+
+          if (latestGuide.encouragement_note) {
+            const encLines = doc.splitTextToSize(latestGuide.encouragement_note, maxW - 8);
+            ensureSpace(encLines.length * 4.8 + 10);
+            y += 3;
+            doc.setFillColor(236, 253, 245);
+            doc.roundedRect(margin, y, maxW, encLines.length * 4.8 + 7, 2.5, 2.5, "F");
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9.2);
+            doc.setTextColor(15, 118, 110);
+            doc.text(encLines, margin + 4, y + 5.5);
+          }
+        }
+
+        const safeScore = latestScore.toFixed(1).replace(".", "_");
+        doc.save(`EduPulse_AI_Report_${safeScore}.pdf`);
+        return;
+      }
+
+      // Fallback to browser print dialog if offline
+      document.getElementById("print-report-meta").textContent =
+        `Generated on ${new Date().toLocaleString()} · Predicted Score: ${latestScore.toFixed(2)} / 100`;
+      const labels = [
+        ["Hours Studied", `${profile.Hours_Studied} hrs/wk`],
+        ["Attendance", `${profile.Attendance}%`],
+        ["Previous Scores", `${profile.Previous_Scores}`],
+        ["Tutoring Sessions", `${profile.Tutoring_Sessions}/mo`],
+        ["Access to Resources", profile.Access_to_Resources],
+        ["Parental Involvement", profile.Parental_Involvement],
+        ["Motivation Level", profile.Motivation_Level],
+        ["Peer Influence", profile.Peer_Influence],
+        ["Teacher Quality", profile.Teacher_Quality],
+        ["Family Income", profile.Family_Income],
+        ["Parental Education", profile.Parental_Education_Level],
+        ["Internet Access", profile.Internet_Access]
+      ];
+      document.getElementById("print-profile-grid").innerHTML = labels
+        .map(([k, v]) => `<div><strong>${k}:</strong> ${v}</div>`)
+        .join("");
+      window.print();
+    }
+
+    async function runPrediction() {
+      showError("");
+      const btn = document.getElementById("predictBtn");
+      const coachBtn = document.getElementById("coachBtn");
+      const payload = getStudentPayload();
+      btn.disabled = true;
+      btn.textContent = "Running Ridge ML...";
+      setStepper(2);
 
       try {
         const res = await fetch(`${API_BASE}/predict`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(state),
+          body: JSON.stringify(payload)
         });
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.detail || "Prediction failed");
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Prediction failed");
 
-        lastPrediction = { student: { ...state }, predicted_exam_score: body.predicted_exam_score };
-        emptyCard.style.display = "none";
-        scoreHero.style.display = "flex";
-        animateCount(document.getElementById("score-val"), body.predicted_exam_score);
-        document.getElementById("score-err").textContent = `Expected error: ${body.expected_error_margin}`;
-        gaugeArc.style.strokeDashoffset = CIRC * (1 - Math.min(100, Math.max(0, body.predicted_exam_score)) / 100);
+        latestScore = data.predicted_exam_score;
+        latestStudentSnapshot = { ...payload };
+        document.getElementById("emptyState").style.display = "none";
+        document.getElementById("gaugeBox").style.display = "block";
+        document.getElementById("coachPanel").style.display = "none";
+        animateCount(document.getElementById("scoreVal"), latestScore);
+        document.getElementById("errorMargin").textContent = data.expected_error_margin;
 
-        setStepper(2);
-        guideBtn.disabled = false;
-        stepHint.textContent = "Step 1 complete — click Step 2 to generate your LangChain AI Guide.";
+        const offset = 440 - (440 * Math.min(100, Math.max(0, latestScore))) / 100;
+        requestAnimationFrame(() => {
+          document.getElementById("gaugeRing").style.strokeDashoffset = offset;
+        });
+
+        const newEntry = {
+          id: "pred_" + Date.now(),
+          timestamp: new Date().toISOString(),
+          score: latestScore,
+          error_margin: data.expected_error_margin,
+          student: { ...payload },
+          guide: null
+        };
+        activeHistoryId = newEntry.id;
+        const history = loadHistory();
+        history.unshift(newEntry);
+        saveHistory(history);
+        renderHistory();
+
+        coachBtn.disabled = false;
+        document.getElementById("stepHint").textContent = "Step 1 complete — click Step 2 to generate your LangChain AI Study Guide.";
       } catch (err) {
-        errBox.textContent = "Error: " + err.message;
-        errBox.style.display = "block";
+        showError("Error: " + err.message);
       } finally {
-        predictBtn.disabled = false;
-        predictBtn.textContent = "1. Predict Exam Score";
+        btn.disabled = false;
+        btn.textContent = "1. Predict Exam Score";
       }
-    });
+    }
 
-    guideBtn.addEventListener("click", async () => {
-      if (!lastPrediction) return;
-      guideBtn.disabled = true;
-      guideBtn.textContent = "Calling LangChain AI...";
-      errBox.style.display = "none";
-      guideCard.style.display = "none";
-      skelBox.style.display = "block";
+    async function runAiCoach() {
+      if (latestScore === null) return;
+      showError("");
+      const coachBtn = document.getElementById("coachBtn");
+      coachBtn.disabled = true;
+      coachBtn.textContent = "Generating AI Plan...";
+      document.getElementById("skeletonBox").style.display = "block";
+      document.getElementById("coachPanel").style.display = "none";
+      setStepper(3);
 
       try {
         const res = await fetch(`${API_BASE}/generate-guide`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(lastPrediction),
+          body: JSON.stringify({
+            student: latestStudentSnapshot || getStudentPayload(),
+            predicted_exam_score: latestScore
+          })
         });
         const guide = await res.json();
-        if (!res.ok) throw new Error(guide.detail || "AI Guide failed");
+        if (!res.ok) throw new Error(guide.detail || "AI Coach failed");
 
-        skelBox.style.display = "none";
-        document.getElementById("tier-badge").textContent = guide.performance_tier;
-        document.getElementById("guide-headline").textContent = guide.headline;
+        latestGuide = guide;
+        renderGuideData(guide);
 
-        const maxGain = Math.max(1, ...guide.top_levers.map((x) => x.ml_predicted_gain_pts));
-        document.getElementById("levers-list").innerHTML = guide.top_levers.map((l) => `
-          <div class="lever">
-            <div class="lever-top">
-              <span>${l.factor.replaceAll("_", " ")} (${l.current_value} &rarr; ${l.target_value})</span>
-              <span class="gain-pill">+${l.ml_predicted_gain_pts.toFixed(2)} pts</span>
-            </div>
-            <div class="gain-bar-track"><div class="gain-bar-fill" data-w="${Math.min(100, (l.ml_predicted_gain_pts / maxGain) * 100).toFixed(0)}%"></div></div>
-            <p>${l.practical_advice}</p>
-          </div>
-        `).join("");
-
-        document.getElementById("plan-list").innerHTML = guide.weekly_plan
-          .map((s, idx) => `<li><span>${idx + 1}</span>${s}</li>`)
-          .join("");
-
-        guideCard.style.display = "block";
-        requestAnimationFrame(() => {
-          document.querySelectorAll(".gain-bar-fill").forEach((bar) => {
-            bar.style.width = bar.dataset.w;
-          });
-        });
-
-        setStepper(3);
-        stepHint.textContent = "AI Study Guide generated from your ML model's predicted score.";
+        if (activeHistoryId) {
+          const history = loadHistory();
+          const idx = history.findIndex(x => x.id === activeHistoryId);
+          if (idx !== -1) {
+            history[idx].guide = guide;
+            saveHistory(history);
+            renderHistory();
+          }
+        }
+        document.getElementById("stepHint").textContent = "AI Study Guide generated from your ML model's predicted score.";
       } catch (err) {
-        skelBox.style.display = "none";
-        errBox.textContent = "Error: " + err.message;
-        errBox.style.display = "block";
+        showError("Error: " + err.message);
       } finally {
-        guideBtn.disabled = false;
-        guideBtn.textContent = "2. Generate AI Guide";
+        document.getElementById("skeletonBox").style.display = "none";
+        coachBtn.disabled = false;
+        coachBtn.textContent = "2. Generate AI Study Guide";
       }
-    });
+    }
+
+    renderHistory();
   </script>
 </body>
 </html>
